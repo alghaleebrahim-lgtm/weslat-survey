@@ -14,8 +14,8 @@ const ok = (msg) => console.log(`  ✓ ${msg}`);
 // 1. Forbidden words (visible text only, comments stripped)
 const html = fs.readFileSync(src, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 const text = html.replace(/<[^>]+>/g, ' ');
-for (const w of ['إرسالية', 'إرساليات', 'الدفع عند الاستلام']) if (text.includes(w)) problems.push(`forbidden word: «${w}»`);
-for (const m of text.matchAll(/توصيل(?!\s+بين\s+المدن)/g)) problems.push(`«توصيل» not followed by «بين المدن» near: ${text.slice(m.index - 20, m.index + 30)}`);
+for (const w of ['إرسالية', 'إرساليات', 'الدفع عند الاستلام', 'تأمين']) if (text.includes(w)) problems.push(`forbidden word: «${w}»`);
+for (const m of text.matchAll(/توصيل(?!\s+(بين\s+المدن|داخل\s+المدينة))/g)) problems.push(`«توصيل» not followed by «بين المدن» / «داخل المدينة» near: ${text.slice(m.index - 20, m.index + 30)}`);
 // Sudanese dialect (v2.1 is Modern Standard Arabic only)
 const dialect = ['ليه', 'شنو', 'عشان', 'ما في', 'بتاع', 'زول', 'دايرين', 'كده', 'ده ', 'دي ', 'بقى', 'براها', 'حيوصل', 'مشوار', 'البزنس', 'تانية', 'قدامه', 'جوه'];
 const words = text.split(/[\s،.:؛«»()…·—–-]+/).filter(Boolean);
@@ -30,9 +30,10 @@ try {
   const info = execFileSync('pdfinfo', [pdf], { encoding: 'utf8' });
   const pages = +info.match(/Pages:\s+(\d+)/)[1];
   const a4 = /Page size:\s+59[45][.\d]* x 84[12][.\d]* pts/.test(info);
-  if (pages !== 19) problems.push(`PDF has ${pages} pages, expected 19`);
+  const expected = +(process.env.QA_PAGES || 19);
+  if (pages !== expected) problems.push(`PDF has ${pages} pages, expected ${expected}`);
   if (!a4) problems.push('PDF page size is not A4');
-  if (pages === 19 && a4) ok('PDF is 19 pages, A4');
+  if (pages === expected && a4) ok(`PDF is ${expected} pages, A4`);
 } catch {
   console.log('  ! pdfinfo not available — PDF page count not checked');
 }
@@ -47,7 +48,7 @@ const layout = await page.evaluate(() => {
   const mm = 96 / 25.4;
   const pt = 96 / 72;
   const fontsUsed = new Set();
-  document.querySelectorAll('section.page').forEach((sec, i) => {
+  document.querySelectorAll('section.page').forEach((sec, i, arr) => {
     const n = String(i + 1).padStart(2, '0');
     const P = sec.getBoundingClientRect();
     const footer = sec.querySelector('.footer');
@@ -71,7 +72,7 @@ const layout = await page.evaluate(() => {
     }
     // headline grid: every inner-page headline starts at 26mm from the top, on the 20mm right edge
     const h = sec.querySelector('.h1, .split-title');
-    if (h && i > 0 && i < 18 && !sec.querySelector('.display')) {
+    if (h && i > 0 && i < arr.length - 1 && !sec.querySelector('.display')) {
       const hr = h.getBoundingClientRect();
       const top = (hr.top - P.top) / mm, right = (P.right - hr.right) / mm;
       if (Math.abs(top - 26) > 0.6 || Math.abs(right - 20) > 0.6) out.push(`p${n}: headline at top ${top.toFixed(1)}mm / right ${right.toFixed(1)}mm (expected 26 / 20)`);

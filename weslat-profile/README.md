@@ -2,16 +2,17 @@
 
 A4 portrait, 19 pages, Arabic RTL. Plain HTML/CSS rendered to PDF with Playwright.
 
-Three editions are built from the same text:
+Four documents are built (the Corporate Profile in three editions, plus the Institutional Profile):
 
 - **Designed edition:** `src/profile.html` → `dist/Weslat-Corporate-Profile-2026.pdf`, `preview/`
 - **Without the leadership page:** generated from `src/profile.html` at build time (leadership page removed, page numbers renumbered) → `dist/Weslat-Corporate-Profile-2026-No-Leadership.pdf`, `preview/no-leadership/`
+- **Institutional Profile** (organizations & companies, 16 pages, same design system): `src/institutional.html` → `dist/Weslat-Institutional-Profile-2026.pdf`, `preview/institutional/`
 - **Typographic edition** (same text, font and colours; no graphics): `src/profile-text.html` → `dist/Weslat-Corporate-Profile-2026-Text.pdf`, `preview/text/`
 
 ```bash
 npm install
 npm run build   # → dist/Weslat-Corporate-Profile-2026.pdf + preview/page-01…19.png + preview/contact-sheet.png
-npm run qa      # both editions: forbidden words + dialect scan, 19 A4 pages, overflow, headline lines, text ≥ 8.5pt, Cairo only
+npm run qa      # all documents: forbidden words + dialect scan, 19 A4 pages, overflow, headline lines, text ≥ 8.5pt, Cairo only
 ```
 
 ## Adding photos

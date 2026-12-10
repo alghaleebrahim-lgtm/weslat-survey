@@ -149,6 +149,35 @@ try {
     fs.rmSync(nSheet);
     console.log(`No-leadership edition: ${path.relative(root, nlPdf)} (${n} pages) + preview/no-leadership/`);
   }
+
+  // 7. Institutional Profile (organizations & companies): src/institutional.html
+  //    → dist/Weslat-Institutional-Profile-2026.pdf + preview/institutional/ (pages + contact sheet)
+  const instSrc = path.join(root, 'src/institutional.html');
+  if (fs.existsSync(instSrc)) {
+    const iPdf = path.join(root, 'dist/Weslat-Institutional-Profile-2026.pdf');
+    const iDir = path.join(previewDir, 'institutional');
+    fs.mkdirSync(iDir, { recursive: true });
+    for (const f of fs.readdirSync(iDir)) if (/\.png$/.test(f)) fs.rmSync(path.join(iDir, f));
+    const ip = await browser.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
+    await ip.goto(pathToFileURL(instSrc).href, { waitUntil: 'networkidle' });
+    await ip.evaluate(() => document.fonts.ready);
+    await ip.pdf({ path: iPdf, printBackground: true, preferCSSPageSize: true });
+    const n = await ip.$$eval('section.page', (xs) => xs.length);
+    for (let i = 0; i < n; i++) {
+      await ip.evaluate((k) => document.querySelectorAll('section.page').forEach((x, j) => (x.style.display = j === k ? '' : 'none')), i);
+      await ip.screenshot({ path: path.join(iDir, `page-${String(i + 1).padStart(2, '0')}.png`), clip: { x: 0, y: 0, width: 793.7, height: 1122.5 } });
+    }
+    const iMissing = await ip.$$eval('[data-photo]', (fs_) => fs_.filter((f) => !f.querySelector('img')).map((f) => f.dataset.photo));
+    await ip.close();
+    const iSheet = path.join(iDir, '.contact-sheet.html');
+    fs.writeFileSync(iSheet, `<body style="margin:0;background:#5b6270;display:grid;grid-template-columns:repeat(6,300px);gap:14px;padding:14px;width:max-content">${Array.from({ length: n }, (_, i) => `<img style="width:300px;display:block" src="page-${String(i + 1).padStart(2, '0')}.png">`).join('')}</body>`);
+    const is = await browser.newPage({ viewport: { width: 1900, height: 800 }, deviceScaleFactor: 1.5 });
+    await is.goto(pathToFileURL(iSheet).href, { waitUntil: 'networkidle' });
+    await is.screenshot({ path: path.join(iDir, 'contact-sheet.png'), fullPage: true });
+    await is.close();
+    fs.rmSync(iSheet);
+    console.log(`Institutional Profile: ${path.relative(root, iPdf)} (${n} pages) + preview/institutional/${iMissing.length ? `; missing photos: ${iMissing.join(', ')}` : ''}`);
+  }
 } finally {
   await browser.close();
 }

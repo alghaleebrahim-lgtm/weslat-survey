@@ -80,7 +80,7 @@ defs += `</g>\n</defs></svg>`;
 
 // Inject into every page source that carries the markers (profile + cover options).
 const re = /(<!-- map:start -->)[\s\S]*?(<!-- map:end -->)/;
-for (const file of ['src/profile.html', 'src/covers.html']) {
+for (const file of ['src/profile.html', 'src/covers.html', 'src/institutional.html']) {
   const htmlPath = path.join(root, file);
   if (!fs.existsSync(htmlPath)) continue;
   const html = fs.readFileSync(htmlPath, 'utf8');
