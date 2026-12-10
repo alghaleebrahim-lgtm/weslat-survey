@@ -115,6 +115,40 @@ try {
     fs.rmSync(tSheet);
     console.log(`Typographic edition: ${path.relative(root, textPdf)} + ${n} pages in preview/text/`);
   }
+
+  // 6. Edition without the leadership page: same as the main profile, leadership page removed,
+  //    footers renumbered → dist/Weslat-Corporate-Profile-2026-No-Leadership.pdf + preview/no-leadership/
+  {
+    const nlPdf = path.join(root, 'dist/Weslat-Corporate-Profile-2026-No-Leadership.pdf');
+    const nlDir = path.join(previewDir, 'no-leadership');
+    fs.mkdirSync(nlDir, { recursive: true });
+    for (const f of fs.readdirSync(nlDir)) if (/\.png$/.test(f)) fs.rmSync(path.join(nlDir, f));
+    const np = await browser.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
+    await np.goto(pathToFileURL(src).href, { waitUntil: 'networkidle' });
+    await np.evaluate(() => document.fonts.ready);
+    const removed = await np.evaluate(() => {
+      const leadership = [...document.querySelectorAll('section.page')].filter((s) => s.querySelector('.leaders'));
+      leadership.forEach((s) => s.remove());
+      document.querySelectorAll('section.page footer.footer > b').forEach((b, i) => (b.textContent = String(i + 2).padStart(2, '0')));
+      return leadership.length;
+    });
+    if (removed !== 1) throw new Error(`expected exactly one leadership page, found ${removed}`);
+    await np.pdf({ path: nlPdf, printBackground: true, preferCSSPageSize: true });
+    const n = await np.$$eval('section.page', (xs) => xs.length);
+    for (let i = 0; i < n; i++) {
+      await np.evaluate((k) => document.querySelectorAll('section.page').forEach((x, j) => (x.style.display = j === k ? '' : 'none')), i);
+      await np.screenshot({ path: path.join(nlDir, `page-${String(i + 1).padStart(2, '0')}.png`), clip: { x: 0, y: 0, width: 793.7, height: 1122.5 } });
+    }
+    await np.close();
+    const nSheet = path.join(nlDir, '.contact-sheet.html');
+    fs.writeFileSync(nSheet, `<body style="margin:0;background:#5b6270;display:grid;grid-template-columns:repeat(6,300px);gap:14px;padding:14px;width:max-content">${Array.from({ length: n }, (_, i) => `<img style="width:300px;display:block" src="page-${String(i + 1).padStart(2, '0')}.png">`).join('')}</body>`);
+    const ns = await browser.newPage({ viewport: { width: 1900, height: 800 }, deviceScaleFactor: 1.5 });
+    await ns.goto(pathToFileURL(nSheet).href, { waitUntil: 'networkidle' });
+    await ns.screenshot({ path: path.join(nlDir, 'contact-sheet.png'), fullPage: true });
+    await ns.close();
+    fs.rmSync(nSheet);
+    console.log(`No-leadership edition: ${path.relative(root, nlPdf)} (${n} pages) + preview/no-leadership/`);
+  }
 } finally {
   await browser.close();
 }

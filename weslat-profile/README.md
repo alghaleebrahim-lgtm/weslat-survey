@@ -2,9 +2,10 @@
 
 A4 portrait, 19 pages, Arabic RTL. Plain HTML/CSS rendered to PDF with Playwright.
 
-Two editions are built from the same text:
+Three editions are built from the same text:
 
 - **Designed edition:** `src/profile.html` → `dist/Weslat-Corporate-Profile-2026.pdf`, `preview/`
+- **Without the leadership page:** generated from `src/profile.html` at build time (leadership page removed, page numbers renumbered) → `dist/Weslat-Corporate-Profile-2026-No-Leadership.pdf`, `preview/no-leadership/`
 - **Typographic edition** (same text, font and colours; no graphics): `src/profile-text.html` → `dist/Weslat-Corporate-Profile-2026-Text.pdf`, `preview/text/`
 
 ```bash
