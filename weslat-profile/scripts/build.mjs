@@ -186,7 +186,7 @@ try {
     const liPdf = path.join(root, 'dist/Weslat-Profile.pdf');
     const liDir = path.join(previewDir, 'linkedin');
     fs.mkdirSync(liDir, { recursive: true });
-    for (const f of fs.readdirSync(liDir)) if (/\.png$/.test(f)) fs.rmSync(path.join(liDir, f));
+    for (const f of fs.readdirSync(liDir)) if (/^slide-\d+\.png$/.test(f)) fs.rmSync(path.join(liDir, f));
     const lp = await browser.newPage({ viewport: { width: 1200, height: 1350 }, deviceScaleFactor: 1 });
     await lp.goto(pathToFileURL(liSrc).href, { waitUntil: 'networkidle' });
     await lp.evaluate(() => document.fonts.ready);

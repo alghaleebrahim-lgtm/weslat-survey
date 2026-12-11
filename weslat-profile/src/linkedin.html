@@ -61,6 +61,14 @@
   .contact > div + div { margin-top: 26px; }
   .contact .k { font-size: 22px; font-weight: 600; line-height: 1.4; color: rgba(255, 255, 255, 0.6); }
   .contact .v { font-size: 36px; font-weight: 700; line-height: 1.4; margin-top: 2px; }
+  /* cover lighting (slide 01 only): subtle, no glow on text */
+  .cover-photo { filter: contrast(1.1); }                       /* +10% contrast, colours otherwise unchanged */
+  .cover-deepen { position: absolute; inset: 0; mix-blend-mode: multiply;  /* deepen the blue upper area only */
+    background: linear-gradient(to bottom, rgba(10, 26, 79, 0.16) 0%, rgba(10, 26, 79, 0.08) 35%, rgba(10, 26, 79, 0) 55%); }
+  .cover-vignette { position: absolute; inset: 0;              /* navy 25% at the corners → 0 toward the centre */
+    background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(10, 26, 79, 0) 55%, rgba(10, 26, 79, 0.25) 100%); }
+  .cover-light { position: absolute; inset: 0;                 /* soft natural light behind the headline */
+    background: radial-gradient(circle 700px at 58% 27%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 100%); }
   /* 1200 × 627 cover for a LinkedIn post / Featured thumbnail: screen only, not in the PDF */
   .wide { position: relative; width: 1200px; height: 627px; overflow: hidden; background: var(--blue); color: #fff; }
   @media print { .wide { display: none; } }
@@ -70,8 +78,11 @@
 
 <!-- ================= 01 · الغلاف (full-bleed photo) ================= -->
 <section class="slide s-blue">
-  <img class="bg-photo" src="../assets/photos/cover-bg.png" alt="">
+  <img class="bg-photo cover-photo" src="../assets/photos/cover-bg.png" alt="">
+  <div class="cover-deepen"></div>
+  <div class="cover-vignette"></div>
   <div class="bg-fade"></div>
+  <div class="cover-light"></div>
   <img src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat" style="position:absolute; top:90px; right:80px; width:250px;">
   <div class="wrap" style="top:236px;">
     <h1 style="font-size:66px; font-weight:800; line-height:1.3; white-space:nowrap;">الخدمات اللوجستية والبريدية<br>للمؤسسات والشركات<br>في <span class="y">السودان</span></h1>
