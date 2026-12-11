@@ -5,13 +5,24 @@
 <title>وصلت — Institutional Profile 2026</title>
 <link rel="stylesheet" href="styles.css">
 <style>
-  /* Institutional Profile: same design system as the Corporate Profile (styles.css). Page-specific bits only. */
-  .ig { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12mm; row-gap: 7mm; }
+  /* Institutional Profile: same design system as the Corporate Profile (styles.css).
+     Type for this document: body 13pt · sub-headlines 17pt · list items 12.5pt · page headlines 28pt. */
+  .body, .body p { font-size: 13pt; }
+  .sub { font-size: 17pt; font-weight: 700; line-height: 1.45; }
+  .li { font-size: 12.5pt; line-height: 1.6; }
+  .rules li, .checks li { font-size: 12.5pt; }
+  .sol--wide .d { font-size: 12.5pt; }
+  .ig { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12mm; row-gap: 8mm; }
   .ig > div { border-top: 0.5pt solid var(--rule); padding-top: 4mm; }
-  .ig .nm { font-size: 16pt; font-weight: 700; line-height: 1.4; }
-  .ig .ds { font-size: 12.5pt; line-height: 1.65; color: var(--muted); margin-top: 1mm; }
+  .ig .no { font-size: 24pt; font-weight: 700; line-height: 1; color: var(--yellow); margin-bottom: 3mm; }
+  .ig .nm { font-size: 17pt; font-weight: 700; line-height: 1.4; }
+  .ig .ds { font-size: 12.5pt; line-height: 1.65; margin-top: 1mm; color: var(--muted); }
+  .bg-navy .ig > div { border-color: var(--on-navy-rule); }
+  .bg-navy .ig .ds { color: var(--on-navy-muted); }
   .sector .d.sm { font-size: 12.5pt; line-height: 1.65; }
-  .values--names > div { padding-top: 5mm; }
+  .quote { border-right: 1.2mm solid var(--yellow); padding-right: 6mm; }
+  .leaders--sm .portrait { width: 30mm; margin-bottom: 4mm; }
+  .checks--light li, .checks--light li:last-child { border-color: var(--rule); }
 </style>
 </head>
 <body>
@@ -48,8 +59,8 @@
   <svg class="cover-map" viewBox="-40 -40 1080 977.2"><use href="#map-outline"/><use href="#map-routes"/><use href="#map-dots"/></svg>
   <img class="cover-logo" src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat">
   <div class="flow" style="top:58mm;">
-    <h1 class="display" style="font-size:56pt;">شريككم اللوجستي<br>في <span class="y">السودان</span></h1>
-    <p style="font-size:15pt; font-weight:500; line-height:1.4; margin-top:6mm;">حلول الشحن والبريد والتخزين للمؤسسات والشركات</p>
+    <h1 class="display" style="font-size:48pt;">الشريك اللوجستي<br>والبريدي لل<span class="y">مؤسسات</span><br>في السودان</h1>
+    <p style="font-size:15pt; font-weight:500; line-height:1.4; margin-top:6mm;">بريد ومستندات · طرود · إمداد وتوزيع · تخزين</p>
   </div>
   <div class="cover-foot">
     <span class="tag">شحنتك… <span class="y">وعدنا</span></span>
@@ -58,18 +69,18 @@
   </div>
 </section>
 
-<!-- ================= 02 · من نحن ================= -->
+<!-- ================= 02 · من نحن (split: blue top / white / navy stats) ================= -->
 <section class="page">
-  <div class="abs bg-blue" style="left:0; right:0; top:0; height:118mm; overflow:hidden;">
-    <svg class="abs" style="left:-34mm; top:56mm; width:96mm; opacity:0.16; --map-stroke:#fff; --map-sw:3; --route:#fff; --route-sw:8; --dot:#fff; --dot-ring:var(--blue); --hq:#fff;" viewBox="-40 -40 1080 977.2"><use href="#map-outline"/><use href="#map-routes"/><use href="#map-dots"/></svg>
+  <div class="abs bg-blue" style="left:0; right:0; top:0; height:112mm; overflow:hidden;">
+    <svg class="abs" style="left:-34mm; top:50mm; width:96mm; opacity:0.16; --map-stroke:#fff; --map-sw:3; --route:#fff; --route-sw:8; --dot:#fff; --dot-ring:var(--blue); --hq:#fff;" viewBox="-40 -40 1080 977.2"><use href="#map-outline"/><use href="#map-routes"/><use href="#map-dots"/></svg>
     <div class="flow" style="top:18mm;">
       <p class="kicker hk y">من نحن</p>
-      <h1 class="h1">مشغّل لوجستي سوداني مرخّص…<br><span class="y">بمعايير مؤسسية</span></h1>
+      <h1 class="h1">مشغّل لوجستي وبريدي <span class="y">مرخّص</span></h1>
+      <p class="sub" style="margin-top:8mm; width:130mm;">نحرّك مستندات المؤسسات وطرودها وإمداداتها بين الولايات، بتوثيق كامل.</p>
     </div>
   </div>
-  <div class="flow body" style="top:128mm; font-size:13.5pt;">
-    <p>وصلت انترناشونال المحدودة شركة سودانية تعمل في مجالات الشحن والبريد واللوجستيات والتجارة الإلكترونية، ومرخّصة من جهاز تنظيم الاتصالات والبريد لتقديم خدمات البريد السريع.</p>
-    <p>نقدّم للمؤسسات والشركات منظومة لوجستية متكاملة: الاستلام، والتخزين، والنقل بين المدن، والتوصيل داخل المدينة، والتسليم الموثق، عبر شبكة فروع ومستودعات وفريق ميداني ومنصة رقمية تتيح التتبع الكامل لكل شحنة.</p>
+  <div class="flow body" style="top:124mm;">
+    <p>شركة وصلت انترناشونال المحدودة مشغّل بريد سريع ولوجستيات للمؤسسات، مرخّص من جهاز تنظيم الاتصالات والبريد. نقدّم للمؤسسات نقل المستندات والطرود والإمدادات وتخزينها، مع تتبع لحظي، وتوقيع إلكتروني للمستلم، وسلسلة عهدة موثقة، وعقود رسمية، عبر شبكة فروع ومستودعات وفريق ميداني تتوسع باستمرار.</p>
   </div>
   <div class="abs bg-navy" style="left:0; right:0; top:206mm; height:66mm;">
     <div class="stats" style="position:absolute; right:20mm; left:20mm; top:13mm;">
@@ -81,15 +92,14 @@
   <footer class="footer"><b>02</b><span>من نحن</span></footer>
 </section>
 
-<!-- ================= 03 · الفجوة التي نعالجها ================= -->
+<!-- ================= 03 · التحدي (big statement page) ================= -->
 <section class="page bg-tint">
   <div class="flow" style="top:18mm;">
-    <p class="kicker hk">الفجوة التي نعالجها</p>
-    <h1 class="h1">السوق السوداني افتقد<br><span class="b">بنية لوجستية منظمة</span></h1>
-    <p class="body" style="margin-top:8mm;">اعتمدت حركة البضائع والمستندات في السودان طويلاً على مكاتب الشحن والمناديب المستقلين، دون توثيق موحد، أو تتبع، أو جهة واضحة تتحمل المسؤولية. وبالنسبة للمؤسسات، يعني ذلك صعوبة في الرقابة، وغياباً لإثبات التسليم، ووقتاً ثميناً يُهدر في المتابعة.</p>
-    <div style="margin-top:14mm;">
-      <p class="stat-xl b"><span class="num">50%</span></p>
-      <p class="h3" style="margin-top:3mm; width:130mm;">من وقت التشغيل لدى أصحاب الأعمال كان يُستهلك في إدارة الشحن.</p>
+    <p class="kicker hk">التحدي</p>
+    <h1 class="h1">إنهاء فوضى التسليم<br><span class="b">وتوثيق حركة الشحنات</span></h1>
+    <p class="body" style="margin-top:8mm;">اعتمدت حركة المستندات والطرود والإمدادات في السودان طويلاً على مكاتب الشحن والمناديب المستقلين، دون توثيق موحد أو تتبع أو جهة تتحمل المسؤولية. وبالنسبة للمؤسسات، يعني ذلك صعوبة في الرقابة، وغياباً لإثبات التسليم، ومخاطر على المستندات والمواد الحساسة.</p>
+    <div class="quote" style="margin-top:14mm;">
+      <p style="font-size:24pt; font-weight:700; line-height:1.5; color:var(--blue);">المؤسسة تحتاج أن تعرف:<br>أين شحنتها؟ ومن استلمها؟ ومتى؟</p>
     </div>
   </div>
   <div class="abs bg-blue" style="left:0; right:0; top:206mm; height:66mm;">
@@ -97,75 +107,75 @@
       <path d="M-4,50 C16,50 24,26 44,26 L50,26" fill="none" stroke="#FFBA08" stroke-width="2.6" stroke-linecap="round"/>
       <circle cx="50" cy="26" r="4.2" fill="#FFBA08"/>
     </svg>
-    <div class="abs" style="right:20mm; top:14mm; width:120mm;">
-      <p style="font-size:15pt; font-weight:700; line-height:1.6;">وصلت تأسست لتسد هذه الفجوة: <span class="y">جهة واحدة، منظمة ومرخّصة، مسؤولة عن الشحنة من الاستلام حتى توقيع المستلم.</span></p>
+    <div class="abs" style="right:20mm; top:15mm; width:122mm;">
+      <p style="font-size:16pt; font-weight:700; line-height:1.6;">وصلت تأسست لتكون <span class="y">الجهة المنظمة والمرخّصة التي تتحمل مسؤولية الشحنة من الاستلام حتى التسليم.</span></p>
     </div>
   </div>
-  <footer class="footer"><b>03</b><span>الفجوة التي نعالجها</span></footer>
+  <footer class="footer"><b>03</b><span>التحدي</span></footer>
 </section>
 
-<!-- ================= 04 · الرؤية والرسالة ================= -->
+<!-- ================= 04 · الرؤية والرسالة والقيم (full navy) ================= -->
 <section class="page bg-navy">
   <svg class="abs" style="left:10mm; top:26mm; width:200mm; opacity:0.07; --map-stroke:#fff; --map-sw:3; --route:#fff; --route-sw:9; --dot:#fff; --dot-ring:var(--navy); --hq:#fff;" viewBox="-40 -40 1080 977.2"><use href="#map-outline"/><use href="#map-routes"/><use href="#map-dots"/></svg>
   <div class="flow" style="top:18mm;">
-    <p class="kicker hk" style="color:#fff;">الرؤية والرسالة</p>
-    <h1 class="h1">نبني بنية تحتية <span class="y">لاقتصاد جديد</span></h1>
+    <p class="kicker hk" style="color:#fff;">الرؤية والرسالة والقيم</p>
+    <h1 class="h1">نبني شبكة <span class="y">تعتمد عليها المؤسسات</span></h1>
     <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:10mm; margin-top:8mm;">
       <div>
         <p class="h3 y">رؤيتنا</p>
-        <p class="lead" style="margin-top:2mm;">أن تكون وصلت البنية التحتية اللوجستية التي يقوم عليها اقتصاد رقمي جديد في السودان.</p>
+        <p class="body" style="margin-top:2mm;">أن تكون وصلت الشبكة اللوجستية والبريدية الموثوقة التي تعتمد عليها المؤسسات في السودان، وأن نسهم في بناء بنية تحتية لاقتصاد جديد.</p>
       </div>
       <div>
         <p class="h3 y">رسالتنا</p>
-        <p class="lead" style="margin-top:2mm;">تمكين المؤسسات والشركات من تحريك منتجاتها ومستنداتها وإمداداتها بين الولايات بثقة وشفافية، وتحمّل العبء التشغيلي عنها.</p>
+        <p class="body" style="margin-top:2mm;">تمكين المؤسسات من تحريك مستنداتها وطرودها وإمداداتها بين الولايات بأمان وشفافية، وتحمّل العبء التشغيلي عنها.</p>
       </div>
     </div>
   </div>
-  <div class="flow" style="top:190mm;">
+  <div class="flow" style="top:168mm;">
     <p class="h3" style="margin-bottom:5mm;">قيمنا</p>
-    <div class="values values--names">
-      <div><p class="vn">01</p><p class="vt">الالتزام</p></div>
-      <div><p class="vn">02</p><p class="vt">الشفافية</p></div>
-      <div><p class="vn">03</p><p class="vt">الانضباط</p></div>
-      <div><p class="vn">04</p><p class="vt">المسؤولية</p></div>
-      <div><p class="vn">05</p><p class="vt">البساطة</p></div>
+    <div class="values">
+      <div><p class="vn">01</p><p class="vt">الالتزام</p><p class="vd">كل شحنة وعد</p></div>
+      <div><p class="vn">02</p><p class="vt">السرية</p><p class="vd">حماية مستندات المؤسسات ومحتوياتها</p></div>
+      <div><p class="vn">03</p><p class="vt">الشفافية</p><p class="vd">المؤسسة تعرف حالة شحنتها في كل لحظة</p></div>
+      <div><p class="vn">04</p><p class="vt">الانضباط</p><p class="vd">إجراءات موحدة في كل فرع</p></div>
+      <div><p class="vn">05</p><p class="vt">المسؤولية</p><p class="vd">توثيق كامل حتى توقيع الاستلام</p></div>
     </div>
   </div>
-  <footer class="footer"><b>04</b><span>الرؤية والرسالة</span></footer>
+  <footer class="footer"><b>04</b><span>الرؤية والرسالة والقيم</span></footer>
 </section>
 
-<!-- ================= 05 · ما تحصل عليه المؤسسة ================= -->
+<!-- ================= 05 · لماذا تختار المؤسسات وصلت ================= -->
 <section class="page">
   <div class="flow" style="top:18mm;">
-    <p class="kicker hk">ما تحصل عليه المؤسسة</p>
-    <h1 class="h1">لماذا تختار المؤسسات <span class="b">وصلت</span>؟</h1>
+    <p class="kicker hk">لماذا تختار المؤسسات وصلت</p>
+    <h1 class="h1">ستة أسباب تجعل وصلت <span class="b">شريككم اللوجستي</span></h1>
   </div>
   <div class="abs bg-blue vblock" style="right:0; left:20mm; top:56mm; height:58mm; padding:0 20mm 0 10mm; display:flex; align-items:center; gap:9mm;">
     <p class="vnum">01</p>
     <div>
-      <p class="t" style="margin-top:0;">جهة واحدة مسؤولة</p>
-      <p class="d" style="font-size:15pt; font-weight:600;">من الاستلام حتى التسليم، دون وسطاء.</p>
+      <p class="t" style="margin-top:0;">ترخيص رسمي</p>
+      <p class="d" style="font-size:15pt; font-weight:600;">جهة مرخّصة من جهاز تنظيم الاتصالات والبريد.</p>
     </div>
   </div>
   <div class="flow" style="top:126mm;">
     <div class="vgrid">
-      <div class="vblock"><p class="vnum">02</p><p class="t">توثيق كامل</p><p class="d">بوليصة مرقّمة لكل شحنة وتوقيع استلام موثق.</p></div>
-      <div class="vblock"><p class="vnum">03</p><p class="t">رؤية لحظية</p><p class="d">تتبع كل شحنة في كل مرحلة عبر لوحة تحكم واحدة.</p></div>
-      <div class="vblock"><p class="vnum">04</p><p class="t">امتثال رسمي</p><p class="d">شركة مرخّصة، وعقود رسمية، وسياسات تشغيل مكتوبة.</p></div>
-      <div class="vblock"><p class="vnum">05</p><p class="t">مرونة تشغيلية</p><p class="d">برامج شحن مصممة وفق طبيعة عمل كل مؤسسة.</p></div>
+      <div class="vblock"><p class="vnum">02</p><p class="t">سلسلة عهدة موثقة</p><p class="d">بوليصة مرقّمة لكل شحنة وتوقيع استلام يُسجَّل في النظام.</p></div>
+      <div class="vblock"><p class="vnum">03</p><p class="t">رؤية لحظية</p><p class="d">تتبع كل شحنة عبر لوحة تحكم واحدة.</p></div>
+      <div class="vblock"><p class="vnum">04</p><p class="t">جهة واحدة مسؤولة</p><p class="d">من مقر المؤسسة حتى المستلم، دون وسطاء.</p></div>
+      <div class="vblock"><p class="vnum">05</p><p class="t">تعاقد واضح</p><p class="d">عقود رسمية وشروط مكتوبة وسياسة تعويض محددة.</p></div>
     </div>
   </div>
   <div class="abs vblock" style="left:0; right:20mm; top:226mm; height:46mm; background:var(--yellow); color:var(--navy); padding:0 10mm 0 20mm; display:flex; align-items:center; gap:8mm;">
     <p class="vnum" style="color:var(--navy);">06</p>
     <div>
-      <p class="t" style="margin-top:0;">نقطة اتصال واضحة</p>
-      <p class="d" style="font-weight:600;">فريق مبيعات وخدمة عملاء مخصص للحسابات المؤسسية.</p>
+      <p class="t" style="margin-top:0;">حلول مخصصة</p>
+      <p class="d" style="font-weight:600;">برامج تشغيل تُصمَّم وفق طبيعة عمل كل مؤسسة وحجمها.</p>
     </div>
   </div>
-  <footer class="footer"><b>05</b><span>ما تحصل عليه المؤسسة</span></footer>
+  <footer class="footer"><b>05</b><span>لماذا وصلت</span></footer>
 </section>
 
-<!-- ================= 06 · فاصل: حلولنا للمؤسسات ================= -->
+<!-- ================= 06 · فاصل الخدمات ================= -->
 <section class="page bg-blue">
   <figure class="photo" data-photo="operations.jpg" style="left:0; right:0; top:0; height:158mm;">
     <img src="../assets/photos/operations.jpg" alt="" onerror="this.remove()">
@@ -176,106 +186,114 @@
   <div class="abs" style="right:20mm; left:20mm; top:174mm; display:flex; align-items:flex-start; gap:9mm;">
     <p style="font-size:84pt; font-weight:800; line-height:0.9; color:var(--yellow);" class="num">01</p>
     <div style="padding-top:2mm;">
-      <h1 class="display" style="font-size:54pt;">حلولنا</h1>
-      <p class="h3" style="margin-top:5mm; font-weight:600;">منظومة لوجستية متكاملة للمؤسسات والشركات</p>
-      <p lang="en" style="font-size:14pt; font-weight:500; line-height:1.4; color:var(--on-blue-muted); direction:ltr; text-align:right; margin-top:1mm;">Institutional Solutions</p>
+      <h1 class="display" style="font-size:54pt;">خدماتنا</h1>
+      <p class="h3" style="margin-top:5mm; font-weight:600;">حلول لوجستية وبريدية للمؤسسات</p>
+      <p lang="en" style="font-size:14pt; font-weight:500; line-height:1.4; color:var(--on-blue-muted); direction:ltr; text-align:right; margin-top:1mm;">Our Services</p>
     </div>
   </div>
   <ul class="abs svc-index" style="right:20mm; left:20mm; top:240mm;">
-    <li>النقل بين المدن والتوصيل داخل المدينة</li><li>التخزين وإدارة المخزون</li><li>البريد السريع والمستندات</li><li>حلول حسب القطاع</li><li>المنصة الرقمية والربط التقني</li>
+    <li>البريد السريع والمستندات الرسمية</li><li>الطرود والنقل بين الولايات</li><li>الإمداد والتوزيع والتخزين</li><li>حلول حسب القطاع</li><li>المنصة الرقمية</li>
   </ul>
-  <footer class="footer"><b>06</b><span>حلولنا</span></footer>
+  <footer class="footer"><b>06</b><span>خدماتنا</span></footer>
 </section>
 
-<!-- ================= 07 · النقل بين المدن والتوصيل داخل المدينة ================= -->
+<!-- ================= 07 · البريد السريع والمستندات الرسمية (split: blue top / white) ================= -->
+<section class="page">
+  <div class="abs bg-blue" style="left:0; right:0; top:0; height:136mm;">
+    <div class="flow" style="top:18mm;">
+      <p class="kicker hk y">البريد السريع والمستندات الرسمية</p>
+      <h1 class="h1">مستنداتكم الرسمية<br><span class="y">بعهدة واضحة للمستلم المحدد</span></h1>
+      <p class="sub" style="margin-top:30mm; font-size:20pt;">مرخّص من جهاز تنظيم الاتصالات والبريد</p>
+    </div>
+  </div>
+  <div class="flow" style="top:150mm;">
+    <p class="body">نقل المستندات والمراسلات الرسمية والعقود والملفات بين مقار المؤسسة وفروعها والجهات المتعاملة معها في الولايات المختلفة، بخدمة بريد سريع مرخّصة.</p>
+    <ul class="checks checks--light" style="margin-top:9mm;">
+      <li>استلام من مكتب المرسل وتسليم يداً بيد للمستلم المحدد</li>
+      <li>بوليصة مرقّمة تثبت محتوى الشحنة ومسارها</li>
+      <li>توقيع المستلم يُسجَّل في النظام إثباتاً للتسليم</li>
+      <li>ملاءمة خاصة للعقود والملفات والمراسلات الحساسة</li>
+    </ul>
+  </div>
+  <footer class="footer"><b>07</b><span>البريد السريع والمستندات الرسمية</span></footer>
+</section>
+
+<!-- ================= 08 · الطرود والنقل بين الولايات (white editorial + slim route) ================= -->
 <section class="page">
   <div class="flow" style="top:18mm;">
-    <p class="kicker hk">النقل بين المدن والتوصيل داخل المدينة</p>
-    <h1 class="h1">حركة منتظمة بين الولايات…<br><span class="b">وداخل المدن</span></h1>
+    <p class="kicker hk">الطرود والنقل بين الولايات</p>
+    <h1 class="h1">حركة منتظمة للطرود <span class="b">بين الولايات</span></h1>
+    <p class="body" style="margin-top:8mm;">نتولى نقل طرود المؤسسات ومعداتها الخفيفة وموادها بين فروع الشبكة، إضافة إلى التوصيل داخل المدينة.</p>
   </div>
-  <div class="abs bg-tint" style="left:0; right:0; top:62mm; height:42mm;">
+  <div class="abs bg-tint" style="left:0; right:0; top:74mm; height:42mm;">
     <svg class="abs" style="left:0; top:0; width:210mm; height:42mm;" viewBox="0 0 210 42" fill="none">
       <path d="M146,25 C130,25 124,13 106,16 S78,26 64,17" stroke="#002EB0" stroke-width="0.9" stroke-linecap="round"/>
       <circle cx="146" cy="25" r="2.6" fill="#002EB0"/><circle cx="146" cy="25" r="1" fill="#fff"/>
       <circle cx="64" cy="17" r="3" fill="#FFBA08" stroke="#0A1A4F" stroke-width="0.7"/>
       <text x="146" y="33.5" text-anchor="middle" style="font-family:Cairo; font-weight:700; font-size:3.6px; fill:#0A1A4F;">مقر المؤسسة</text>
-      <text x="64" y="26.5" text-anchor="middle" style="font-family:Cairo; font-weight:700; font-size:3.6px; fill:#0A1A4F;">المستلم</text>
+      <text x="64" y="26.5" text-anchor="middle" style="font-family:Cairo; font-weight:700; font-size:3.6px; fill:#0A1A4F;">مدينة الوصول</text>
     </svg>
   </div>
-  <div class="flow" style="top:116mm;">
+  <div class="flow" style="top:128mm;">
     <ul class="sol sol--wide">
-      <li><p class="t"><span class="y num">01</span>النقل بين المدن</p><p class="d">حركة شحن منتظمة بين فروع الشبكة، من الفرع إلى الفرع أو من الباب إلى الباب.</p></li>
-      <li><p class="t"><span class="y num">02</span>التوصيل داخل المدينة</p><p class="d">استلام وتسليم داخل المدينة الواحدة للمؤسسات والشركات.</p></li>
-      <li><p class="t"><span class="y num">03</span>الاستلام من مقر المؤسسة</p><p class="d">يصل فريق وصلت إلى مقركم لاستلام الشحنات وفق جدول متفق عليه.</p></li>
-      <li><p class="t"><span class="y num">04</span>التسليم الموثق</p><p class="d">تسليم إلى المستلم المحدد بتوقيع يُسجَّل في النظام.</p></li>
+      <li><p class="t"><span class="y num">01</span>من الباب إلى الباب</p><p class="d">استلام من مقر المؤسسة وتسليم في عنوان المستلم بمدينة الوصول.</p></li>
+      <li><p class="t"><span class="y num">02</span>من الفرع إلى الفرع</p><p class="d">تسليم واستلام عبر فروع وصلت.</p></li>
+      <li><p class="t"><span class="y num">03</span>التوصيل داخل المدينة</p><p class="d">حركة بين مقار المؤسسة وفروعها داخل المدينة الواحدة.</p></li>
+      <li><p class="t"><span class="y num">04</span>استلام مجدول</p><p class="d">يصل فريق وصلت إلى مقركم وفق جدول متفق عليه، بطلب واحد لعدة شحنات.</p></li>
     </ul>
   </div>
-  <footer class="footer"><b>07</b><span>النقل بين المدن والتوصيل داخل المدينة</span></footer>
+  <footer class="footer"><b>08</b><span>الطرود والنقل بين الولايات</span></footer>
 </section>
 
-<!-- ================= 08 · التخزين وإدارة المخزون ================= -->
-<section class="page bg-tint">
+<!-- ================= 09 · الإمداد والتوزيع والتخزين (full navy) ================= -->
+<section class="page bg-navy">
   <div class="flow" style="top:18mm;">
-    <p class="kicker hk">التخزين وإدارة المخزون</p>
-    <h1 class="h1">مخزونكم في مستودعاتنا…<br><span class="b">وطلباتكم تُنجز من هناك</span></h1>
+    <p class="kicker hk y">الإمداد والتوزيع والتخزين</p>
+    <h1 class="h1">إمداداتكم في الولايات…<br><span class="y">قريبة من مستفيديها</span></h1>
+    <p class="body" style="margin-top:8mm; color:var(--on-navy-muted);">تحتفظ المؤسسة بمخزونها من المواد والمطبوعات والمستلزمات في مستودعات وصلت، ونتولى استلامه وتسجيله، ثم تجهيز كل طلب وتغليفه وتوزيعه على الفروع أو الوكلاء أو المستفيدين في الولايات.</p>
+    <div class="ig" style="margin-top:16mm; row-gap:12mm;">
+      <div><p class="no num">01</p><p class="nm">تخزين في الولايات</p><p class="ds">المخزون قريب من نقاط الاستخدام</p></div>
+      <div><p class="no num">02</p><p class="nm">تجهيز وتغليف</p><p class="ds">إعداد كل طلب وفق تعليمات المؤسسة</p></div>
+      <div><p class="no num">03</p><p class="nm">توزيع منتظم</p><p class="ds">على الفروع والوكلاء والمستفيدين</p></div>
+      <div><p class="no num">04</p><p class="nm">متابعة المخزون</p><p class="ds">حركة المخزون ظاهرة في لوحة التحكم</p></div>
+    </div>
   </div>
-  <div class="abs" style="right:20mm; width:82.5mm; top:70mm;">
-    <p class="body" style="font-size:14pt;">تحتفظ المؤسسة بمخزونها في مستودعات وصلت في الولايات، ويتولى فريقنا استلامه وتسجيله وتجهيز كل طلب وتغليفه وشحنه إلى وجهته، مع متابعة المخزون وحركته عبر لوحة التحكم.</p>
-  </div>
-  <div class="abs" style="left:20mm; width:82.5mm; top:71mm;">
-    <ul class="rules" style="font-size:13.5pt;">
-      <li>تقليل تكلفة المستودعات الخاصة وفرق التجهيز</li>
-      <li>قرب المخزون من العملاء والمستفيدين في الولايات</li>
-      <li>سرعة تنفيذ الطلبات وخفض تكلفة المرتجعات</li>
-      <li>خدمة اختيارية حسب احتياج المؤسسة</li>
-    </ul>
-  </div>
-  <footer class="footer"><b>08</b><span>التخزين وإدارة المخزون</span></footer>
+  <footer class="footer"><b>09</b><span>الإمداد والتوزيع والتخزين</span></footer>
 </section>
 
-<!-- ================= 09 · البريد السريع والمستندات ================= -->
-<section class="page bg-blue">
-  <div class="flow" style="top:18mm;">
-    <p class="kicker hk y">البريد السريع والمستندات</p>
-    <h1 class="h1">مستنداتكم الرسمية…<br><span class="y">بخدمة بريد مرخّصة</span></h1>
-    <p class="lead" style="margin-top:8mm; font-size:17pt; line-height:1.75; width:150mm;">خدمات بريد سريع مرخّصة من جهاز تنظيم الاتصالات والبريد لنقل المستندات والمراسلات والطرود بين الفروع والجهات في الولايات المختلفة، مع بوليصة مرقّمة وتتبع وإثبات تسليم لكل مستند.</p>
-  </div>
-  <footer class="footer"><b>09</b><span>البريد السريع والمستندات</span></footer>
-</section>
-
-<!-- ================= 10 · حلول حسب القطاع ================= -->
+<!-- ================= 10 · حلول حسب القطاع (four colour blocks) ================= -->
 <section class="page">
   <div class="flow" style="top:18mm;">
     <p class="kicker hk">حلول حسب القطاع</p>
-    <h1 class="h1">حلول مصممة لكل نوع <span class="b">من المؤسسات</span></h1>
+    <h1 class="h1">حلول مصممة <span class="b">لكل قطاع</span></h1>
   </div>
-  <div class="sector bg-blue" style="right:20mm; width:102mm; top:62mm; height:104mm;">
-    <p class="sn y">01</p><p class="t">المنظمات والمشاريع التنموية</p><p class="d sm">نقل موثق للإمدادات والمواد بين الولايات وفق متطلبات كل مشروع، مع سجل كامل لكل شحنة يدعم متطلبات التقارير والمساءلة.</p>
+  <div class="sector bg-blue" style="right:20mm; width:102mm; top:52mm; height:108mm;">
+    <p class="sn y">01</p><p class="t">البنوك والمؤسسات المالية</p><p class="d sm">ننقل المستندات والملفات والطرود والمواد التشغيلية بين المقر الرئيسي والفروع، بسرية في التداول وتسليم موثق للمستلم المحدد.</p>
   </div>
-  <div class="sector bg-navy" style="left:20mm; width:64mm; top:62mm; height:104mm;">
-    <p class="sn y">02</p><p class="t">الشركات والموزعون</p><p class="d sm" style="color:var(--on-navy-muted);">توزيع منتظم إلى الفروع والوكلاء والعملاء، مع إمكانية تخزين المخزون في الولايات.</p>
+  <div class="sector bg-navy" style="left:20mm; width:64mm; top:52mm; height:108mm;">
+    <p class="sn y">02</p><p class="t">الجهات الحكومية</p><p class="d sm" style="color:var(--on-navy-muted);">ننقل المراسلات والعقود والملفات الرسمية بين المكاتب في الولايات بخدمة بريد مرخّصة وإجراءات موحدة.</p>
   </div>
-  <div class="sector" style="right:20mm; width:64mm; top:170mm; height:100mm; background:var(--yellow); color:var(--navy);">
-    <p class="sn">03</p><p class="t">منصات التجارة الإلكترونية</p><p class="d sm">شريك لوجستي متكامل لجميع متاجر المنصة، مع ربط تقني ومفتاح API لكل متجر.</p>
+  <div class="sector" style="right:20mm; width:64mm; top:164mm; height:106mm; background:var(--yellow); color:var(--navy);">
+    <p class="sn">03</p><p class="t">الشركات والموزعون</p><p class="d sm">ننقل الطرود والمطبوعات والمستلزمات إلى الفروع والوكلاء والعملاء، مع إمكانية التخزين ومتابعة المخزون من لوحة التحكم.</p>
   </div>
-  <div class="sector bg-tint" style="left:20mm; width:102mm; top:170mm; height:100mm;">
-    <p class="sn b">04</p><p class="t">البنوك وشركات الاتصالات</p><p class="d sm" style="color:var(--muted);">نقل البطاقات والأجهزة والمستندات بين الفروع، ودعم برامجها لتمكين التجارة الإلكترونية.</p>
+  <div class="sector bg-tint" style="left:20mm; width:102mm; top:164mm; height:106mm;">
+    <p class="sn b">04</p><p class="t">المنظمات الدولية والإنسانية</p><p class="d sm" style="color:var(--muted);">ننقل المستلزمات والمواد ونوزعها على الفروع والوكلاء والمستفيدين في الولايات، مع تتبع لحظي وسجل كامل يدعم التقارير والمساءلة.</p>
   </div>
   <footer class="footer"><b>10</b><span>حلول حسب القطاع</span></footer>
 </section>
 
-<!-- ================= 11 · المنصة الرقمية والربط التقني ================= -->
+<!-- ================= 11 · المنصة الرقمية (tint + flow graphic) ================= -->
 <section class="page bg-tint">
   <div class="flow" style="top:18mm;">
-    <p class="kicker hk">المنصة الرقمية والربط التقني</p>
-    <h1 class="h1">شفافية كاملة لكل شحنة…<br><span class="b">في كل لحظة</span></h1>
+    <p class="kicker hk">المنصة الرقمية</p>
+    <h1 class="h1">رؤية كاملة لكل شحنة…<br><span class="b">في كل لحظة</span></h1>
+    <p class="body" style="margin-top:8mm;">تمنح منصة وصلت المؤسسة رقابة مباشرة على شحناتها دون الحاجة إلى الاتصال أو المتابعة اليدوية.</p>
   </div>
   <!-- connection flow (RTL): institution → Weslat platform → captain app → recipient -->
-  <svg class="abs" style="left:0; top:62mm; width:210mm; height:62mm;" viewBox="0 0 210 62" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <svg class="abs" style="left:0; top:80mm; width:210mm; height:62mm;" viewBox="0 0 210 62" fill="none" stroke-linejoin="round" stroke-linecap="round">
     <path d="M214,30 L172,30 M38,30 L-4,30" stroke="#002EB0" stroke-width="3"/>
     <path d="M154,30 L132,30 M108,30 L86,30 M62,30 L46,30" stroke="#FFBA08" stroke-width="3"/>
     <circle cx="142" cy="30" r="2.4" fill="#002EB0"/><circle cx="96" cy="30" r="2.4" fill="#002EB0"/><circle cx="54" cy="30" r="2.4" fill="#002EB0"/>
-    <!-- institution: office building -->
     <g transform="translate(163,30)" stroke="#0A1A4F" stroke-width="0.9">
       <rect x="-11" y="-22" width="22" height="36" fill="#fff"/>
       <path d="M-14,14 L14,14"/>
@@ -284,14 +302,12 @@
       <rect x="-7" y="-1" width="4" height="4"/><rect x="3" y="-1" width="4" height="4"/>
       <rect x="-2.5" y="7" width="5" height="7"/>
     </g>
-    <!-- Weslat platform: dashboard screen -->
     <g transform="translate(120,30)" stroke="#0A1A4F" stroke-width="0.9">
       <rect x="-14" y="-19" width="28" height="22" fill="#002EB0"/>
       <path d="M-10,-6 C-5,-6 -4,-13 1,-12 S7,-15 10,-16" stroke="#FFBA08" stroke-width="1.4"/>
       <path d="M-10,-15 L-3,-15" stroke="#fff"/>
       <path d="M-3,3 L-4,9 M3,3 L4,9 M-8,9 L8,9"/>
     </g>
-    <!-- captain phone -->
     <g transform="translate(74,30)" stroke="#0A1A4F" stroke-width="0.9">
       <rect x="-9" y="-19" width="18" height="34" rx="2.5" fill="#fff"/>
       <path d="M-3,-15.5 L3,-15.5"/>
@@ -299,7 +315,6 @@
       <circle cx="0" cy="-12" r="1.6" fill="#FFBA08" stroke="none"/>
       <circle cx="0" cy="10" r="1.3" fill="#002EB0" stroke="none"/>
     </g>
-    <!-- recipient door -->
     <g transform="translate(24,30)" stroke="#0A1A4F" stroke-width="0.9">
       <path d="M-13,-8 L0,-20 L13,-8"/>
       <rect x="-11" y="-8" width="22" height="22" fill="#fff"/>
@@ -313,26 +328,25 @@
       <text x="24" y="56">المستلم</text>
     </g>
   </svg>
-  <div class="flow" style="top:134mm;">
+  <div class="flow" style="top:152mm;">
     <div class="ig">
-      <div><p class="nm">لوحة تحكم المؤسسة</p><p class="ds">إنشاء الشحنات، وطلبات الاستلام، ومتابعة الحالة، والسجل الكامل والتقارير.</p></div>
-      <div><p class="nm">التتبع اللحظي</p><p class="ds">حالة كل شحنة محدَّثة من الإنشاء حتى التسليم.</p></div>
-      <div><p class="nm">الربط البرمجي (API)</p><p class="ds">ربط أنظمة المؤسسة أو متجرها الإلكتروني بنظام وصلت مباشرة.</p></div>
-      <div><p class="nm">إشعارات SMS تلقائية</p><p class="ds">يتلقى المستلم رابط التتبع عند كل مرحلة.</p></div>
-      <div><p class="nm">تطبيق «كابتن وصلت»</p><p class="ds">إدارة مهام الاستلام والتسليم الميدانية وتحديث الحالة لحظياً.</p></div>
-      <div><p class="nm">إثبات التسليم الإلكتروني</p><p class="ds">توقيع المستلم مسجّل في النظام.</p></div>
+      <div><p class="nm">لوحة تحكم المؤسسة</p><p class="ds">إنشاء الشحنات، وطلبات الاستلام، والسجل الكامل، والتقارير.</p></div>
+      <div><p class="nm">تتبع لحظي</p><p class="ds">لحالة كل شحنة من الإنشاء حتى التسليم.</p></div>
+      <div><p class="nm">ربط برمجي (API)</p><p class="ds">مع أنظمة المؤسسة لإنشاء الشحنات تلقائياً.</p></div>
+      <div><p class="nm">إشعارات SMS وإثبات تسليم إلكتروني</p><p class="ds">للمستلم برابط التتبع، وإثبات التسليم بتوقيعه.</p></div>
     </div>
   </div>
-  <footer class="footer"><b>11</b><span>المنصة الرقمية والربط التقني</span></footer>
+  <footer class="footer"><b>11</b><span>المنصة الرقمية</span></footer>
 </section>
 
-<!-- ================= 12 · سلسلة العهدة ================= -->
+<!-- ================= 12 · سلسلة العهدة (journey infographic) ================= -->
 <section class="page">
   <div class="flow" style="top:18mm;">
-    <p class="kicker hk">سلسلة العهدة: رحلة الشحنة</p>
-    <h1 class="h1">سلسلة عهدة موثقة في <span class="b">7 مراحل</span></h1>
+    <p class="kicker hk">سلسلة العهدة</p>
+    <h1 class="h1">سلسلة عهدة في 7 مراحل <span class="b">تضمن المساءلة</span></h1>
+    <p class="sub" style="margin-top:8mm; color:var(--muted); font-weight:600;">سجل كامل لانتقال الشحنة بين الأيدي، قابل للمراجعة في أي وقت.</p>
   </div>
-  <svg class="abs" style="left:0; top:80mm; width:210mm; height:150mm;" viewBox="0 0 210 150">
+  <svg class="abs" style="left:0; top:86mm; width:210mm; height:150mm;" viewBox="0 0 210 150">
     <path d="M214,22 L40,22 C4,22 4,112 40,112 L178,112" fill="none" stroke="#002EB0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <g style="font-family:Cairo; font-weight:800; font-size:7.4px;" text-anchor="middle">
       <circle cx="178" cy="22" r="7" fill="#fff" stroke="#002EB0" stroke-width="1.6"/><text x="178" y="24.6" fill="#002EB0">1</text>
@@ -344,103 +358,98 @@
       <circle cx="178" cy="112" r="9" fill="#FFBA08" stroke="#0A1A4F" stroke-width="1.6"/><text x="178" y="114.6" fill="#0A1A4F">7</text>
     </g>
   </svg>
-  <div class="abs" style="left:157mm; width:42mm; top:114mm; text-align:center;"><p class="stop-t">إنشاء الطلب</p><p class="stop-d">إصدار بوليصة مرقّمة تلقائياً</p></div>
-  <div class="abs" style="left:111mm; width:42mm; top:114mm; text-align:center;"><p class="stop-t">طلب الاستلام</p><p class="stop-d">تحرّك فريق وصلت إلى مقر المؤسسة</p></div>
-  <div class="abs" style="left:65mm; width:42mm; top:114mm; text-align:center;"><p class="stop-t">الاستلام</p><p class="stop-d">استلام الشحنات وتسجيلها</p></div>
-  <div class="abs" style="left:19mm; width:42mm; top:114mm; text-align:center;"><p class="stop-t">المستودع</p><p class="stop-d">الفرز والتجهيز للنقل</p></div>
-  <div class="abs" style="left:19mm; width:42mm; top:204mm; text-align:center;"><p class="stop-t">النقل</p><p class="stop-d">التحرك إلى مدينة الوصول</p></div>
-  <div class="abs" style="left:88mm; width:42mm; top:204mm; text-align:center;"><p class="stop-t">الخروج للتسليم</p><p class="stop-d">مع المندوب، وإشعار للمستلم</p></div>
-  <div class="abs" style="left:157mm; width:42mm; top:206mm; text-align:center;"><p class="stop-t b">تم التسليم</p><p class="stop-d">بتوقيع موثق في النظام</p></div>
+  <div class="abs" style="left:157mm; width:42mm; top:120mm; text-align:center;"><p class="stop-t">إنشاء الطلب</p><p class="stop-d">إصدار بوليصة مرقّمة</p></div>
+  <div class="abs" style="left:111mm; width:42mm; top:120mm; text-align:center;"><p class="stop-t">طلب الاستلام</p><p class="stop-d">تحرّك الفريق إلى مقر المؤسسة</p></div>
+  <div class="abs" style="left:65mm; width:42mm; top:120mm; text-align:center;"><p class="stop-t">الاستلام</p><p class="stop-d">تسجيل الشحنة باسم المستلم من الفريق</p></div>
+  <div class="abs" style="left:19mm; width:42mm; top:120mm; text-align:center;"><p class="stop-t">المستودع</p><p class="stop-d">الفرز والتجهيز للنقل</p></div>
+  <div class="abs" style="left:19mm; width:42mm; top:210mm; text-align:center;"><p class="stop-t">النقل</p><p class="stop-d">التحرك إلى مدينة الوصول</p></div>
+  <div class="abs" style="left:88mm; width:42mm; top:210mm; text-align:center;"><p class="stop-t">الخروج للتسليم</p><p class="stop-d">مع المندوب، وإشعار للمستلم</p></div>
+  <div class="abs" style="left:157mm; width:42mm; top:212mm; text-align:center;"><p class="stop-t b">التسليم</p><p class="stop-d">بتوقيع المستلم المسجل في النظام</p></div>
   <footer class="footer"><b>12</b><span>سلسلة العهدة</span></footer>
 </section>
 
-<!-- ================= 13 · الحوكمة والامتثال ================= -->
+<!-- ================= 13 · الحوكمة والامتثال (blue) ================= -->
 <section class="page bg-blue">
   <svg class="abs" style="left:-20mm; top:110mm; width:190mm; opacity:0.08; --map-stroke:#fff; --map-sw:3; --route:#fff; --route-sw:9; --dot:#fff; --dot-ring:var(--blue); --hq:#fff;" viewBox="-40 -40 1080 977.2"><use href="#map-outline"/><use href="#map-routes"/><use href="#map-dots"/></svg>
   <div class="flow" style="top:18mm;">
     <p class="kicker hk y">الحوكمة والامتثال</p>
-    <h1 class="h1">التزام مؤسسي… <span class="y">بمعايير واضحة</span></h1>
+    <h1 class="h1">التزام مؤسسي <span class="y">بمعايير واضحة</span></h1>
   </div>
-  <div class="abs" style="right:20mm; width:82mm; top:62mm;">
+  <div class="abs" style="right:20mm; width:82mm; top:60mm;">
     <p class="h3 y" style="margin-bottom:4mm;">الامتثال والتعاقد</p>
-    <ul class="checks body" style="font-size:13.5pt;">
+    <ul class="checks">
       <li>ترخيص رسمي من جهاز تنظيم الاتصالات والبريد</li>
-      <li>عقود رسمية وشروط وأحكام مكتوبة للحسابات المؤسسية</li>
-      <li>سياسة تعويض واضحة وفق القيمة المصرّح بها للشحنة</li>
+      <li>عقود رسمية وشروط وأحكام مكتوبة لعملاء الأعمال</li>
+      <li>تعويض وفق القيمة المصرّح بها للشحنة</li>
       <li>هيكل إداري بإدارات مركزية ومدير لكل فرع</li>
     </ul>
   </div>
-  <div class="abs" style="left:20mm; width:78mm; top:62mm;">
+  <div class="abs" style="left:20mm; width:78mm; top:60mm;">
     <p class="h3 y" style="margin-bottom:4mm;">معايير التشغيل</p>
-    <ul class="checks body" style="font-size:13.5pt;">
-      <li>بوليصة شحن مرقّمة لكل شحنة</li>
-      <li>توقيع الاستلام إثباتاً للتسليم</li>
+    <ul class="checks">
       <li>إجراءات تشغيل موحدة في جميع الفروع</li>
+      <li>فريق مختص بالحسابات المؤسسية</li>
       <li>خدمة عملاء يومياً من 8 صباحاً حتى 10 مساءً</li>
     </ul>
+  </div>
+  <div class="abs quote" style="right:20mm; left:20mm; top:206mm;">
+    <p style="font-size:20pt; font-weight:700; line-height:1.5;">«لكل شحنة بوليصة، <span class="y">ولكل تسليم توقيع.»</span></p>
   </div>
   <footer class="footer"><b>13</b><span>الحوكمة والامتثال</span></footer>
 </section>
 
-<!-- ================= 14 · أثرنا في السوق والشبكة ================= -->
+<!-- ================= 14 · الشبكة والقيادة (split: map / leadership) ================= -->
 <section class="page">
   <div class="flow" style="top:18mm;">
-    <p class="kicker hk">أثرنا في السوق والشبكة</p>
-    <h1 class="h1">من بنية لوجستية… <span class="b">إلى سوق جديد</span></h1>
-    <p class="body" style="margin-top:8mm;">عندما دخلت وصلت السوق، بدأت شركات التجارة الإلكترونية في الدخول، لأن السودان لم يكن يمتلك من قبل بنية لوجستية تقوم عليها. واليوم تواصل وصلت تنظيم ورش عمل للتجار حول التجارة الإلكترونية، وتعمل مع الجهات المعنية والمؤسسات المالية لدعم نمو هذا القطاع في السودان.</p>
+    <p class="kicker hk">الشبكة والقيادة</p>
+    <h1 class="h1">شبكة تغطي المراكز الرئيسية…<br><span class="b">وتتوسع باستمرار</span></h1>
   </div>
-  <svg class="abs net-map" style="left:40mm; top:110mm; width:130mm;" viewBox="-40 -40 1080 977.2"><use href="#map-outline"/><use href="#map-routes"/><use href="#map-dots"/><use href="#map-labels"/></svg>
-  <p class="abs h3 b" style="right:20mm; left:20mm; top:232mm; text-align:center;">شبكة تغطي المراكز التجارية الرئيسية… وتتوسع باستمرار</p>
-  <footer class="footer"><b>14</b><span>أثرنا والشبكة</span></footer>
-</section>
-
-<!-- ================= 15 · القيادة ================= -->
-<section class="page">
-  <div class="flow" style="top:18mm;">
-    <p class="kicker hk" aria-hidden="true"></p>
-    <h1 class="h1">القيادة</h1>
-  </div>
-  <div class="flow" style="top:52mm;">
-    <div class="leaders">
+  <svg class="abs net-map" style="left:52mm; top:58mm; width:106mm;" viewBox="-40 -40 1080 977.2"><use href="#map-outline"/><use href="#map-routes"/><use href="#map-dots"/><use href="#map-labels"/></svg>
+  <div class="abs bg-tint" style="left:0; right:0; top:160mm; height:112mm;"></div>
+  <div class="flow" style="top:168mm;">
+    <p class="h3 b" style="margin-bottom:5mm;">القيادة</p>
+    <div class="leaders leaders--sm">
       <div class="leader">
         <figure class="portrait" data-photo="gm-musab.jpg"><img src="../assets/photos/gm-musab.jpg" alt="" onerror="this.remove()"></figure>
         <p class="leader-name">مصعب إدريس</p>
         <p class="leader-role">الشريك المؤسس والمدير العام</p>
-        <p class="leader-bio">يقود العمليات التنفيذية للشركة، وتتبع له جميع الإدارات والفروع، ويشرف على تطبيق معايير التشغيل الموحدة في الشبكة.</p>
+        <p class="leader-bio" style="font-size:12.5pt;">يقود العمليات التنفيذية، وتتبع له جميع الإدارات والفروع.</p>
       </div>
       <div class="leader">
         <figure class="portrait" data-photo="founder-ibrahim.jpg"><img src="../assets/photos/founder-ibrahim.jpg" alt="" onerror="this.remove()"></figure>
         <p class="leader-name">إبراهيم الغالي</p>
         <p class="leader-role">الشريك المؤسس والمدير التنفيذي</p>
-        <p class="leader-bio">يقود الرؤية والاستراتيجية والتوسع والشراكات والهوية المؤسسية لوصلت.</p>
+        <p class="leader-bio" style="font-size:12.5pt;">يقود الرؤية والاستراتيجية والتوسع والشراكات.</p>
       </div>
     </div>
   </div>
-  <footer class="footer"><b>15</b><span>القيادة</span></footer>
+  <footer class="footer"><b>14</b><span>الشبكة والقيادة</span></footer>
 </section>
 
-<!-- ================= 16 · ابدأوا معنا ================= -->
+<!-- ================= 15 · ابدأوا معنا ================= -->
 <section class="page bg-blue">
   <svg class="abs" style="left:-30mm; top:40mm; width:230mm; opacity:0.08; --map-stroke:#fff; --map-sw:3; --route:#fff; --route-sw:9; --dot:#fff; --dot-ring:var(--blue); --hq:#fff;" viewBox="-40 -40 1080 977.2"><use href="#map-outline"/><use href="#map-routes"/><use href="#map-dots"/></svg>
   <div class="flow" style="top:22mm;">
-    <h1 class="display" style="font-size:44pt;">لنصمّم معاً<br><span class="y">برنامج الشحن المناسب لمؤسستكم</span></h1>
+    <h1 class="display" style="font-size:44pt;">شراكتكم تبدأ بخطوة واضحة</h1>
+    <p class="y" style="font-size:20pt; font-weight:700; line-height:1.45; margin-top:5mm;">لنصمّم معاً الحل اللوجستي المناسب لمؤسستكم</p>
   </div>
-  <!-- three steps on a yellow route line (dots at the centres of three equal columns) -->
-  <svg class="abs" style="left:20mm; top:108mm; width:170mm; height:14mm;" viewBox="0 0 170 14">
-    <path d="M141.7,7 L28.3,7" stroke="#FFBA08" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="141.7" cy="7" r="5.5" fill="#FFBA08"/><text x="141.7" y="10.4" text-anchor="middle" style="font-family:Cairo; font-weight:900; font-size:5px; fill:#0A1A4F;">1</text>
-    <circle cx="85" cy="7" r="5.5" fill="#FFBA08"/><text x="85" y="10.4" text-anchor="middle" style="font-family:Cairo; font-weight:900; font-size:5px; fill:#0A1A4F;">2</text>
-    <circle cx="28.3" cy="7" r="5.5" fill="#FFBA08"/><text x="28.3" y="10.4" text-anchor="middle" style="font-family:Cairo; font-weight:900; font-size:5px; fill:#0A1A4F;">3</text>
+  <!-- four steps on a yellow route line (dots at the centres of four equal columns) -->
+  <svg class="abs" style="left:20mm; top:92mm; width:170mm; height:14mm;" viewBox="0 0 170 14">
+    <path d="M148.75,7 L21.25,7" stroke="#FFBA08" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="148.75" cy="7" r="5.5" fill="#FFBA08"/><text x="148.75" y="10.4" text-anchor="middle" style="font-family:Cairo; font-weight:900; font-size:5px; fill:#0A1A4F;">1</text>
+    <circle cx="106.25" cy="7" r="5.5" fill="#FFBA08"/><text x="106.25" y="10.4" text-anchor="middle" style="font-family:Cairo; font-weight:900; font-size:5px; fill:#0A1A4F;">2</text>
+    <circle cx="63.75" cy="7" r="5.5" fill="#FFBA08"/><text x="63.75" y="10.4" text-anchor="middle" style="font-family:Cairo; font-weight:900; font-size:5px; fill:#0A1A4F;">3</text>
+    <circle cx="21.25" cy="7" r="5.5" fill="#FFBA08"/><text x="21.25" y="10.4" text-anchor="middle" style="font-family:Cairo; font-weight:900; font-size:5px; fill:#0A1A4F;">4</text>
   </svg>
-  <div class="abs" style="right:20mm; left:20mm; top:126mm; display:grid; grid-template-columns:repeat(3,1fr); column-gap:6mm; text-align:center; font-size:14pt; font-weight:700; line-height:1.4;">
-    <p>تواصلوا معنا</p><p>نحدد احتياجكم ونقدّم عرضاً مخصصاً</p><p>نوقّع العقد ونبدأ التشغيل</p>
+  <div class="abs" style="right:20mm; left:20mm; top:110mm; display:grid; grid-template-columns:repeat(4,1fr); column-gap:4mm; text-align:center; font-size:13pt; font-weight:700; line-height:1.4;">
+    <p>تواصلوا مع فريق الأعمال</p><p>تحديد الاحتياج ونطاق العمل</p><p>تصميم الحل والعرض</p><p>التعاقد وبدء التشغيل</p>
   </div>
-  <div class="flow" style="top:160mm;">
+  <div class="flow" style="top:150mm;">
     <p class="h3" style="font-weight:600; color:var(--on-blue-muted);">للحسابات المؤسسية</p>
     <p style="font-size:30pt; font-weight:800; line-height:1.2; margin-top:2mm;"><span class="ltr">business@weslat.net</span></p>
     <p class="h3" style="font-weight:600; color:var(--on-blue-muted); margin-top:10mm;">الرقم العام</p>
     <p class="big-phone" style="margin-top:2mm;"><span class="ltr">0127695968</span></p>
-    <p style="margin-top:10mm; font-size:13pt; font-weight:600; line-height:1.6;"><span class="ltr">Weslat.Net</span>&nbsp; · &nbsp;<span class="ltr">weslat.vercel.app/join</span></p>
+    <p style="margin-top:10mm; font-size:13pt; font-weight:600; line-height:1.6;"><span class="ltr">Weslat.Net</span></p>
   </div>
   <div class="abs" style="right:20mm; left:20mm; bottom:16mm; display:flex; justify-content:space-between; align-items:flex-end; border-top:0.5pt solid var(--on-blue-rule); padding-top:6mm;">
     <img src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat" style="width:46mm; display:block;">

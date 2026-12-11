@@ -14,7 +14,7 @@ const ok = (msg) => console.log(`  ✓ ${msg}`);
 // 1. Forbidden words (visible text only, comments stripped)
 const html = fs.readFileSync(src, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 const text = html.replace(/<[^>]+>/g, ' ');
-for (const w of ['إرسالية', 'إرساليات', 'الدفع عند الاستلام', 'تأمين']) if (text.includes(w)) problems.push(`forbidden word: «${w}»`);
+for (const w of ['إرسالية', 'إرساليات', 'الدفع عند الاستلام', 'تأمين', ...(process.env.QA_FORBID ? process.env.QA_FORBID.split(',') : [])]) if (text.includes(w)) problems.push(`forbidden word: «${w}»`);
 for (const m of text.matchAll(/توصيل(?!\s+(بين\s+المدن|داخل\s+المدينة))/g)) problems.push(`«توصيل» not followed by «بين المدن» / «داخل المدينة» near: ${text.slice(m.index - 20, m.index + 30)}`);
 // Sudanese dialect (v2.1 is Modern Standard Arabic only)
 const dialect = ['ليه', 'شنو', 'عشان', 'ما في', 'بتاع', 'زول', 'دايرين', 'كده', 'ده ', 'دي ', 'بقى', 'براها', 'حيوصل', 'مشوار', 'البزنس', 'تانية', 'قدامه', 'جوه'];

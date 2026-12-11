@@ -6,7 +6,7 @@ Four documents are built (the Corporate Profile in three editions, plus the Inst
 
 - **Designed edition:** `src/profile.html` → `dist/Weslat-Corporate-Profile-2026.pdf`, `preview/`
 - **Without the leadership page:** generated from `src/profile.html` at build time (leadership page removed, page numbers renumbered) → `dist/Weslat-Corporate-Profile-2026-No-Leadership.pdf`, `preview/no-leadership/`
-- **Institutional Profile** (organizations & companies, 16 pages, same design system): `src/institutional.html` → `dist/Weslat-Institutional-Profile-2026.pdf`, `preview/institutional/`
+- **Institutional Profile** (institutions: banks, organizations, government bodies, large companies; 15 pages, same design system): `src/institutional.html` → `dist/Weslat-Institutional-Profile-2026.pdf`, `preview/institutional/`
 - **Typographic edition** (same text, font and colours; no graphics): `src/profile-text.html` → `dist/Weslat-Corporate-Profile-2026-Text.pdf`, `preview/text/`
 
 ```bash
