@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>وصلت — الملف التعريفي 2026</title>
+<!-- Fonts and colour tokens from the Corporate Profile design system -->
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* LinkedIn carousel: 1080 × 1350 px slides (4:5), one per PDF page. */
+  /* Chrome rounds PDF page sizes to 1/100 in: 1350px → 14.07in = 1350.72px, so slides use that height to stay edge-to-edge. */
+  @page { size: 1080px 1350.72px; margin: 0; }
+  html, body { background: #fff; }
+  body { font-size: 32px; line-height: 1.6; }
+  .slide { position: relative; width: 1080px; height: 1350.72px; overflow: hidden; page-break-after: always; break-after: page; background: #fff; color: var(--ink); }
+  .slide:last-of-type { page-break-after: auto; break-after: auto; }
+  .s-blue { background: var(--blue); color: #fff; }
+  .s-navy { background: var(--navy); color: #fff; }
+  .s-tint { background: var(--tint); }
+  .wrap { position: absolute; right: 80px; left: 80px; top: 110px; }
+  .label { font-size: 24px; font-weight: 700; line-height: 1.4; color: var(--blue); margin-bottom: 18px; }
+  .s-blue .label, .s-navy .label { color: var(--yellow); }
+  .hl { font-size: 62px; font-weight: 800; line-height: 1.3; text-wrap: balance; }
+  .txt { font-size: 32px; line-height: 1.6; }
+  .txt + .txt { margin-top: 26px; }
+  .muted { color: var(--muted); }
+  .s-blue .muted { color: var(--on-blue-muted); }
+  .s-navy .muted { color: var(--on-navy-muted); }
+  .y { color: var(--yellow); }
+  .b { color: var(--blue); }
+  /* plain list */
+  .list li { font-size: 31px; line-height: 1.5; padding: 36px 0; border-top: 1px solid var(--rule); }
+  .list li:last-child { border-bottom: 1px solid var(--rule); }
+  .s-blue .list li { border-color: var(--on-blue-rule); }
+  .s-navy .list li { border-color: var(--on-navy-rule); }
+  /* numbered service items */
+  .svc > div { padding: 34px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 90px 1fr; column-gap: 20px; }
+  .svc > div:last-child { border-bottom: 1px solid var(--rule); }
+  .s-blue .svc > div { border-color: var(--on-blue-rule); }
+  .svc .n { font-size: 40px; font-weight: 800; line-height: 1.1; color: var(--yellow); direction: ltr; text-align: right; }
+  .s-tint .svc .n, .slide:not(.s-blue):not(.s-navy) .svc .n { color: var(--blue); }
+  .svc .t { font-size: 36px; font-weight: 800; line-height: 1.35; }
+  .svc .d { font-size: 29px; line-height: 1.55; margin-top: 8px; }
+  /* 2 × 3 gains grid */
+  .gains { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; row-gap: 50px; }
+  .gains .n { font-size: 64px; font-weight: 800; line-height: 1; color: var(--yellow); direction: ltr; text-align: right; }
+  .gains .t { font-size: 32px; font-weight: 700; line-height: 1.45; margin-top: 14px; }
+  /* sector blocks */
+  .blk { position: absolute; padding: 40px; }
+  .blk .t { font-size: 36px; font-weight: 800; line-height: 1.3; }
+  .blk .d { font-size: 28px; line-height: 1.55; margin-top: 16px; }
+  /* footer: slide number + logo */
+  .foot { position: absolute; right: 80px; left: 80px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .foot .no { font-size: 24px; font-weight: 700; color: var(--muted); direction: ltr; }
+  .s-blue .foot .no { color: var(--on-blue-muted); }
+  .s-navy .foot .no { color: var(--on-navy-muted); }
+  .foot img { height: 52px; width: auto; display: block; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  /* 1200 × 627 cover for a LinkedIn post / Featured thumbnail: screen only, not in the PDF */
+  .wide { position: relative; width: 1200px; height: 627px; overflow: hidden; background: var(--blue); color: #fff; }
+  @media print { .wide { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- ================= 01 · الغلاف ================= -->
+<section class="slide s-blue">
+  <img src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat" style="position:absolute; top:90px; right:80px; width:260px;">
+  <div class="wrap" style="top:340px;">
+    <h1 style="font-size:76px; font-weight:800; line-height:1.3;">الخدمات اللوجستية<br>والبريدية للمؤسسات<br>والشركات في <span class="y">السودان</span></h1>
+  </div>
+  <!-- calm route line across the lower third -->
+  <svg style="position:absolute; left:0; top:860px; width:1080px; height:220px;" viewBox="0 0 1080 220" fill="none">
+    <path d="M1100,150 C930,150 880,70 720,80 S470,170 330,120 S150,60 -20,90" stroke="#FFBA08" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="720" cy="80" r="11" fill="#fff"/>
+    <circle cx="420" cy="140" r="11" fill="#fff"/>
+    <circle cx="190" cy="78" r="17" fill="#FFBA08" stroke="#002EB0" stroke-width="5"/>
+  </svg>
+  <div style="position:absolute; right:80px; left:80px; bottom:80px; display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--on-blue-rule); padding-top:26px; font-size:28px; font-weight:600;">
+    <span>الملف التعريفي <span class="ltr">2026</span></span>
+    <span class="ltr" lang="en">Weslat.Net</span>
+  </div>
+</section>
+
+<!-- ================= 02 · من نحن ================= -->
+<section class="slide">
+  <div class="wrap">
+    <p class="label">من نحن</p>
+    <h2 class="hl">شريك تشغيلي <span class="b">للمؤسسات</span></h2>
+    <div style="margin-top:56px;">
+      <p class="txt">وصلت انترناشونال المحدودة شركة سودانية متخصصة في الخدمات اللوجستية والبريدية، ومرخّصة من جهاز تنظيم الاتصالات والبريد لتقديم خدمات البريد السريع.</p>
+      <p class="txt">نتولى نقل مستندات المؤسسات وطرودها وإمداداتها، وتخزينها وتوزيعها، مع <b style="font-weight:800;">توثيق كامل لكل شحنة</b> من الاستلام حتى التسليم.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="no">02 / 12</span><img src="../assets/brand/weslat-logo-color.png" alt="وصلت"></div>
+</section>
+
+<!-- ================= 03 · نموذج عملنا ================= -->
+<section class="slide s-navy">
+  <div class="wrap">
+    <p class="label">نموذج عملنا</p>
+    <h2 class="hl">نخدم المؤسسة <span class="y">حيث تحتاج</span></h2>
+    <p class="txt muted" style="margin-top:44px;">نبدأ بفهم احتياج المؤسسة: ماذا تنقل، وإلى أين، وبأي وتيرة، ثم نصمّم الحل التشغيلي المناسب لها.</p>
+  </div>
+  <!-- route line linking the four parts of the model -->
+  <svg style="position:absolute; right:80px; top:640px; width:40px; height:540px;" viewBox="0 0 40 540" fill="none">
+    <path d="M20,30 L20,510" stroke="#FFBA08" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="20" cy="30" r="12" fill="#FFBA08"/><circle cx="20" cy="190" r="12" fill="#FFBA08"/>
+    <circle cx="20" cy="350" r="12" fill="#FFBA08"/><circle cx="20" cy="510" r="12" fill="#FFBA08"/>
+  </svg>
+  <div style="position:absolute; right:150px; left:80px; top:640px;">
+    <p class="steps3" style="height:160px; font-size:34px; font-weight:700; line-height:1.4; margin-top:-8px;">حل مصمم لكل مؤسسة</p>
+    <p class="steps3" style="height:160px; font-size:34px; font-weight:700; line-height:1.4;">تغطية على مستوى السودان</p>
+    <p class="steps3" style="height:160px; font-size:34px; font-weight:700; line-height:1.4;">فرق تشغيل ميدانية في مواقع المؤسسة ومشاريعها</p>
+    <p class="steps3" style="font-size:34px; font-weight:700; line-height:1.4;">نقطة اتصال واحدة لحساب المؤسسة</p>
+  </div>
+  <div class="foot"><span class="no">03 / 12</span><img src="../assets/brand/weslat-logo-white.svg" alt="وصلت"></div>
+</section>
+
+<!-- ================= 04 · الترخيص والامتثال (split: tint top / white bottom) ================= -->
+<section class="slide">
+  <div style="position:absolute; left:0; right:0; top:0; height:700px; background:var(--tint);"></div>
+  <div class="wrap">
+    <p class="label">الترخيص والامتثال</p>
+    <p style="font-size:80px; font-weight:800; line-height:1.25; color:var(--blue); text-wrap:balance;">مرخّصة من جهاز تنظيم <span class="y" style="color:var(--blue); border-bottom:10px solid var(--yellow);">الاتصالات والبريد</span></p>
+  </div>
+  <div class="wrap" style="top:780px;">
+    <p class="txt">نعمل ضمن إطار تنظيمي يحدد مسؤولياتنا في حماية الشحنات ومعالجة الشكاوى والتعويض، ونتعامل مع المؤسسات بعقود رسمية وشروط وأحكام مكتوبة.</p>
+  </div>
+  <div class="foot"><span class="no">04 / 12</span><img src="../assets/brand/weslat-logo-color.png" alt="وصلت"></div>
+</section>
+
+<!-- ================= 05 · خدماتنا (1) ================= -->
+<section class="slide">
+  <div class="wrap">
+    <p class="label">خدماتنا</p>
+    <h2 class="hl">خدماتنا</h2>
+    <div class="svc" style="margin-top:50px;">
+      <div><p class="n">01</p><div><p class="t">البريد السريع والمستندات الرسمية</p><p class="d muted">نقل المستندات والعقود والمراسلات وتسليمها للمستلم المحدد بتوقيع موثق.</p></div></div>
+      <div><p class="n">02</p><div><p class="t">نقل الطرود والمواد</p><p class="d muted">بين الولايات وداخل المدن، مع تتبع كامل حتى التسليم.</p></div></div>
+      <div><p class="n">03</p><div><p class="t">الإمداد والتوزيع</p><p class="d muted">توزيع المواد والمستلزمات على الفروع والوكلاء والمستفيدين.</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="no">05 / 12</span><img src="../assets/brand/weslat-logo-color.png" alt="وصلت"></div>
+</section>
+
+<!-- ================= 06 · خدماتنا (2) ================= -->
+<section class="slide s-blue">
+  <div class="wrap">
+    <p class="label">خدماتنا</p>
+    <h2 class="hl">خدماتنا</h2>
+    <div class="svc" style="margin-top:50px;">
+      <div><p class="n">04</p><div><p class="t">التخزين وإدارة المخزون</p><p class="d muted">تخزين مواد المؤسسة وتجهيز طلباتها ومتابعة المخزون من لوحة التحكم.</p></div></div>
+      <div><p class="n">05</p><div><p class="t">فرق تشغيل ميدانية</p><p class="d muted">تُنشر في مواقع مشاريع المؤسسة لإدارة الاستلام والتوزيع والتسليم.</p></div></div>
+      <div><p class="n">06</p><div><p class="t">حلول مخصصة</p><p class="d muted">برامج تشغيل تُصمَّم لاحتياجات المؤسسة، بعرض حسب نطاق العمل.</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="no">06 / 12</span><img src="../assets/brand/weslat-logo-white.svg" alt="وصلت"></div>
+</section>
+
+<!-- ================= 07 · ما تكسبه المؤسسة ================= -->
+<section class="slide">
+  <div class="wrap">
+    <p class="label">القيمة</p>
+    <h2 class="hl">ما تكسبه <span class="b">المؤسسة</span></h2>
+    <div class="gains" style="margin-top:70px;">
+      <div><p class="n">01</p><p class="t">سلسلة عهدة موثقة لكل شحنة</p></div>
+      <div><p class="n">02</p><p class="t">سرية في تداول المستندات والمواد</p></div>
+      <div><p class="n">03</p><p class="t">تتبع لحظي وتقارير دورية</p></div>
+      <div><p class="n">04</p><p class="t">جهة واحدة مسؤولة دون وسطاء</p></div>
+      <div><p class="n">05</p><p class="t">تعويض واضح وفق العقد</p></div>
+      <div><p class="n">06</p><p class="t">نطاق خدمة مبني على احتياجها</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="no">07 / 12</span><img src="../assets/brand/weslat-logo-color.png" alt="وصلت"></div>
+</section>
+
+<!-- ================= 08 · القطاعات (four colour blocks) ================= -->
+<section class="slide">
+  <div class="wrap">
+    <p class="label">القطاعات</p>
+    <h2 class="hl">القطاعات <span class="b">التي نخدمها</span></h2>
+  </div>
+  <div class="blk s-blue" style="right:80px; width:530px; top:370px; height:400px;">
+    <p class="t">البنوك والمؤسسات المالية</p><p class="d" style="color:var(--on-blue-muted);">مستندات وملفات وطرود بين المقر والفروع</p>
+  </div>
+  <div class="blk s-navy" style="left:80px; width:370px; top:370px; height:400px;">
+    <p class="t">المنظمات الدولية والإنسانية</p><p class="d" style="color:var(--on-navy-muted);">إمدادات وتوزيع على المشاريع والمستفيدين</p>
+  </div>
+  <div class="blk" style="right:80px; width:370px; top:790px; height:400px; background:var(--yellow); color:var(--navy);">
+    <p class="t">الجهات الحكومية</p><p class="d">مراسلات وملفات رسمية بخدمة بريد مرخّصة</p>
+  </div>
+  <div class="blk s-tint" style="left:80px; width:530px; top:790px; height:400px;">
+    <p class="t">الشركات والموزعون</p><p class="d muted">توزيع منتظم على الفروع والوكلاء والعملاء</p>
+  </div>
+  <div class="foot"><span class="no">08 / 12</span><img src="../assets/brand/weslat-logo-color.png" alt="وصلت"></div>
+</section>
+
+<!-- ================= 09 · كيف نبدأ (5 steps on one yellow route line) ================= -->
+<section class="slide s-navy">
+  <div class="wrap">
+    <p class="label">كيف نبدأ</p>
+    <h2 class="hl">كيف نبدأ العمل <span class="y">معكم</span></h2>
+  </div>
+  <svg style="position:absolute; right:80px; top:400px; width:80px; height:780px;" viewBox="0 0 80 780" fill="none">
+    <path d="M40,40 L40,740" stroke="#FFBA08" stroke-width="6" stroke-linecap="round"/>
+    <g style="font-family:Cairo; font-weight:800; font-size:30px;" text-anchor="middle">
+      <circle cx="40" cy="40" r="32" fill="#FFBA08"/><text x="40" y="51" fill="#0A1A4F">1</text>
+      <circle cx="40" cy="215" r="32" fill="#FFBA08"/><text x="40" y="226" fill="#0A1A4F">2</text>
+      <circle cx="40" cy="390" r="32" fill="#FFBA08"/><text x="40" y="401" fill="#0A1A4F">3</text>
+      <circle cx="40" cy="565" r="32" fill="#FFBA08"/><text x="40" y="576" fill="#0A1A4F">4</text>
+      <circle cx="40" cy="740" r="32" fill="#FFBA08"/><text x="40" y="751" fill="#0A1A4F">5</text>
+    </g>
+  </svg>
+  <div style="position:absolute; right:200px; left:80px; top:400px; font-size:40px; font-weight:700; line-height:80px;">
+    <p style="height:175px;">فهم الاحتياج</p>
+    <p style="height:175px;">تصميم الحل</p>
+    <p style="height:175px;">التعاقد</p>
+    <p style="height:175px;">التشغيل</p>
+    <p>المتابعة والتقارير</p>
+  </div>
+  <div class="foot"><span class="no">09 / 12</span><img src="../assets/brand/weslat-logo-white.svg" alt="وصلت"></div>
+</section>
+
+<!-- ================= 10 · التقنية ================= -->
+<section class="slide s-tint">
+  <div class="wrap">
+    <p class="label">التقنية</p>
+    <h2 class="hl">رؤية كاملة <span class="b">لكل شحنة</span></h2>
+    <ul class="list" style="margin-top:60px;">
+      <li>لوحة تحكم للمؤسسة: الشحنات والطلبات والسجل والتقارير</li>
+      <li>تتبع لحظي من الاستلام حتى التسليم</li>
+      <li>ربط برمجي (API) مع أنظمة المؤسسة</li>
+      <li>إثبات تسليم إلكتروني بتوقيع المستلم، وإشعارات SMS</li>
+    </ul>
+  </div>
+  <div class="foot"><span class="no">10 / 12</span><img src="../assets/brand/weslat-logo-color.png" alt="وصلت"></div>
+</section>
+
+<!-- ================= 11 · الجودة والحوكمة ================= -->
+<section class="slide">
+  <div class="wrap">
+    <p class="label">الجودة والحوكمة</p>
+    <h2 class="hl">معايير واضحة <span class="b">في كل مرحلة</span></h2>
+    <ul class="list" style="margin-top:60px;">
+      <li>إجراءات تشغيل موحدة (<span class="ltr">SOPs</span>) في كل موقع نعمل فيه</li>
+      <li>هيكل إداري بإدارات مركزية ومسؤوليات محددة</li>
+      <li>فريق مختص بالحسابات المؤسسية</li>
+      <li>خدمة عملاء يومياً من <b style="font-weight:800; color:var(--blue);">8 صباحاً حتى 10 مساءً</b></li>
+    </ul>
+  </div>
+  <div class="foot"><span class="no">11 / 12</span><img src="../assets/brand/weslat-logo-color.png" alt="وصلت"></div>
+</section>
+
+<!-- ================= 12 · تواصل معنا ================= -->
+<section class="slide s-blue">
+  <div class="wrap" style="top:150px;">
+    <p class="label">تواصل معنا</p>
+    <h2 style="font-size:96px; font-weight:800; line-height:1.2;">لنصمّم معاً</h2>
+    <p style="font-size:56px; font-weight:800; line-height:1.35; color:var(--yellow); margin-top:14px;">الحل المناسب لمؤسستكم</p>
+  </div>
+  <div class="wrap" style="top:640px;">
+    <p style="font-size:44px; font-weight:700; line-height:1.5;"><span class="ltr">business@weslat.net</span></p>
+    <p style="font-size:44px; font-weight:700; line-height:1.5; margin-top:24px;"><span class="ltr">0127695968</span></p>
+    <p style="font-size:44px; font-weight:700; line-height:1.5; margin-top:24px;"><span class="ltr">Weslat.Net</span></p>
+  </div>
+  <img src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat" style="position:absolute; bottom:90px; right:80px; width:300px;">
+  <span class="ltr" style="position:absolute; bottom:100px; left:80px; font-size:24px; font-weight:700; color:var(--on-blue-muted);">12 / 12</span>
+</section>
+
+<!-- ================= 1200 × 627 cover (exported as PNG only) ================= -->
+<section class="wide" id="wide-cover">
+  <img src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat" style="position:absolute; top:56px; right:64px; width:190px;">
+  <h1 style="position:absolute; right:64px; left:200px; top:180px; font-size:52px; font-weight:800; line-height:1.3;">الخدمات اللوجستية والبريدية<br>للمؤسسات والشركات في <span class="y">السودان</span></h1>
+  <svg style="position:absolute; left:0; top:400px; width:1200px; height:140px;" viewBox="0 0 1200 140" fill="none">
+    <path d="M1220,100 C1050,100 990,40 830,50 S560,120 400,80 S170,40 -20,60" stroke="#FFBA08" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="830" cy="50" r="9" fill="#fff"/>
+    <circle cx="520" cy="100" r="9" fill="#fff"/>
+    <circle cx="230" cy="52" r="14" fill="#FFBA08" stroke="#002EB0" stroke-width="4"/>
+  </svg>
+  <div style="position:absolute; right:64px; left:64px; bottom:40px; display:flex; justify-content:space-between; font-size:24px; font-weight:600;">
+    <span>الملف التعريفي <span class="ltr">2026</span></span>
+    <span class="ltr" lang="en">Weslat.Net</span>
+  </div>
+</section>
+
+</body>
+</html>

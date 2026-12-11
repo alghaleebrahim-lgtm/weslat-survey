@@ -7,6 +7,7 @@ Four documents are built (the Corporate Profile in three editions, plus the Inst
 - **Designed edition:** `src/profile.html` → `dist/Weslat-Corporate-Profile-2026.pdf`, `preview/`
 - **Without the leadership page:** generated from `src/profile.html` at build time (leadership page removed, page numbers renumbered) → `dist/Weslat-Corporate-Profile-2026-No-Leadership.pdf`, `preview/no-leadership/`
 - **Institutional Profile** (institutions: banks, organizations, government bodies, large companies; 15 pages, same design system): `src/institutional.html` → `dist/Weslat-Institutional-Profile-2026.pdf`, `preview/institutional/`
+- **LinkedIn carousel** (12 slides, 1080 × 1350 px, for LinkedIn Featured / WhatsApp / email): `src/linkedin.html` → `dist/Weslat-Profile.pdf`, `preview/linkedin/` (slides, contact sheet, `cover-1200x627.png`). Footer logo on light slides: `assets/brand/weslat-logo-color.png`, the guideline's full-colour logo (page 1), rendered unmodified to a transparent PNG.
 - **Typographic edition** (same text, font and colours; no graphics): `src/profile-text.html` → `dist/Weslat-Corporate-Profile-2026-Text.pdf`, `preview/text/`
 
 ```bash

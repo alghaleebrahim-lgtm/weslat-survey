@@ -178,6 +178,43 @@ try {
     fs.rmSync(iSheet);
     console.log(`Institutional Profile: ${path.relative(root, iPdf)} (${n} pages) + preview/institutional/${iMissing.length ? `; missing photos: ${iMissing.join(', ')}` : ''}`);
   }
+
+  // 8. LinkedIn carousel (1080 × 1350 px slides): src/linkedin.html
+  //    → dist/Weslat-Profile.pdf + preview/linkedin/slide-XX.png + contact-sheet.png + cover-1200x627.png
+  const liSrc = path.join(root, 'src/linkedin.html');
+  if (fs.existsSync(liSrc)) {
+    const liPdf = path.join(root, 'dist/Weslat-Profile.pdf');
+    const liDir = path.join(previewDir, 'linkedin');
+    fs.mkdirSync(liDir, { recursive: true });
+    for (const f of fs.readdirSync(liDir)) if (/\.png$/.test(f)) fs.rmSync(path.join(liDir, f));
+    const lp = await browser.newPage({ viewport: { width: 1200, height: 1350 }, deviceScaleFactor: 1 });
+    await lp.goto(pathToFileURL(liSrc).href, { waitUntil: 'networkidle' });
+    await lp.evaluate(() => document.fonts.ready);
+    await lp.pdf({ path: liPdf, printBackground: true, preferCSSPageSize: true });
+    const n = await lp.$$eval('section.slide', (xs) => xs.length);
+    const show = (sel, k) => lp.evaluate(([sel, k]) => {
+      document.querySelectorAll('section.slide, section.wide').forEach((x) => (x.style.display = 'none'));
+      const el = sel === 'slide' ? document.querySelectorAll('section.slide')[k] : document.querySelector('section.wide');
+      el.style.display = '';
+    }, [sel, k]);
+    for (let i = 0; i < n; i++) {
+      await show('slide', i);
+      const bb = await lp.$eval('section.slide:not([style*="none"])', (e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top }; });
+      await lp.screenshot({ path: path.join(liDir, `slide-${String(i + 1).padStart(2, '0')}.png`), clip: { x: bb.x, y: bb.y, width: 1080, height: 1350 } });
+    }
+    await show('wide', 0);
+    const wb = await lp.$eval('section.wide', (e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top }; });
+    await lp.screenshot({ path: path.join(liDir, 'cover-1200x627.png'), clip: { x: wb.x, y: wb.y, width: 1200, height: 627 } });
+    await lp.close();
+    const lSheet = path.join(liDir, '.contact-sheet.html');
+    fs.writeFileSync(lSheet, `<body style="margin:0;background:#5b6270;display:grid;grid-template-columns:repeat(6,288px);gap:14px;padding:14px;width:max-content">${Array.from({ length: n }, (_, i) => `<img style="width:288px;display:block" src="slide-${String(i + 1).padStart(2, '0')}.png">`).join('')}</body>`);
+    const ls = await browser.newPage({ viewport: { width: 1900, height: 800 }, deviceScaleFactor: 1.5 });
+    await ls.goto(pathToFileURL(lSheet).href, { waitUntil: 'networkidle' });
+    await ls.screenshot({ path: path.join(liDir, 'contact-sheet.png'), fullPage: true });
+    await ls.close();
+    fs.rmSync(lSheet);
+    console.log(`LinkedIn carousel: ${path.relative(root, liPdf)} (${n} slides) + preview/linkedin/ (slides, contact sheet, cover-1200x627.png)`);
+  }
 } finally {
   await browser.close();
 }
