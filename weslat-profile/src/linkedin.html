@@ -55,6 +55,12 @@
   .s-navy .foot .no { color: var(--on-navy-muted); }
   .foot img { height: 52px; width: auto; display: block; }
   .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  /* full-bleed photo slides (01, 12): photo untouched, only a light blue fade at the top for the text area */
+  .bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .bg-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 46, 176, 0.4) 0%, rgba(0, 46, 176, 0) 50%); }
+  .contact > div + div { margin-top: 26px; }
+  .contact .k { font-size: 22px; font-weight: 600; line-height: 1.4; color: rgba(255, 255, 255, 0.6); }
+  .contact .v { font-size: 36px; font-weight: 700; line-height: 1.4; margin-top: 2px; }
   /* 1200 × 627 cover for a LinkedIn post / Featured thumbnail: screen only, not in the PDF */
   .wide { position: relative; width: 1200px; height: 627px; overflow: hidden; background: var(--blue); color: #fff; }
   @media print { .wide { display: none; } }
@@ -62,20 +68,17 @@
 </head>
 <body>
 
-<!-- ================= 01 · الغلاف ================= -->
+<!-- ================= 01 · الغلاف (full-bleed photo) ================= -->
 <section class="slide s-blue">
-  <img src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat" style="position:absolute; top:90px; right:80px; width:260px;">
-  <div class="wrap" style="top:340px;">
-    <h1 style="font-size:76px; font-weight:800; line-height:1.3;">الخدمات اللوجستية<br>والبريدية للمؤسسات<br>والشركات في <span class="y">السودان</span></h1>
+  <img class="bg-photo" src="../assets/photos/cover-bg.png" alt="">
+  <div class="bg-fade"></div>
+  <img src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat" style="position:absolute; top:90px; right:80px; width:250px;">
+  <div class="wrap" style="top:236px;">
+    <h1 style="font-size:66px; font-weight:800; line-height:1.3; white-space:nowrap;">الخدمات اللوجستية والبريدية<br>للمؤسسات والشركات<br>في <span class="y">السودان</span></h1>
+    <div style="width:80px; height:6px; background:var(--yellow); margin-top:30px;"></div>
+    <p style="font-size:30px; font-weight:600; line-height:1.4; margin-top:22px;">بريد سريع · طرود · إمداد وتوزيع · تخزين</p>
   </div>
-  <!-- calm route line across the lower third -->
-  <svg style="position:absolute; left:0; top:860px; width:1080px; height:220px;" viewBox="0 0 1080 220" fill="none">
-    <path d="M1100,150 C930,150 880,70 720,80 S470,170 330,120 S150,60 -20,90" stroke="#FFBA08" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="720" cy="80" r="11" fill="#fff"/>
-    <circle cx="420" cy="140" r="11" fill="#fff"/>
-    <circle cx="190" cy="78" r="17" fill="#FFBA08" stroke="#002EB0" stroke-width="5"/>
-  </svg>
-  <div style="position:absolute; right:80px; left:80px; bottom:80px; display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--on-blue-rule); padding-top:26px; font-size:28px; font-weight:600;">
+  <div style="position:absolute; left:0; right:0; bottom:0; height:84px; background:var(--navy); padding:0 80px; display:flex; justify-content:space-between; align-items:center; font-size:26px; font-weight:600;">
     <span>الملف التعريفي <span class="ltr">2026</span></span>
     <span class="ltr" lang="en">Weslat.Net</span>
   </div>
@@ -251,20 +254,20 @@
   <div class="foot"><span class="no">11 / 12</span><img src="../assets/brand/weslat-logo-color.png" alt="وصلت"></div>
 </section>
 
-<!-- ================= 12 · تواصل معنا ================= -->
+<!-- ================= 12 · تواصل معنا (full-bleed photo) ================= -->
 <section class="slide s-blue">
-  <div class="wrap" style="top:150px;">
-    <p class="label">تواصل معنا</p>
-    <h2 style="font-size:96px; font-weight:800; line-height:1.2;">لنصمّم معاً</h2>
-    <p style="font-size:56px; font-weight:800; line-height:1.35; color:var(--yellow); margin-top:14px;">الحل المناسب لمؤسستكم</p>
+  <img class="bg-photo" src="../assets/photos/closing-bg.png" alt="">
+  <div class="bg-fade"></div>
+  <img src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat" style="position:absolute; top:90px; right:80px; width:250px;">
+  <span class="ltr" style="position:absolute; top:112px; left:80px; font-size:24px; font-weight:700; color:var(--on-blue-muted);">12 / 12</span>
+  <div class="wrap" style="top:250px;">
+    <h2 style="font-size:72px; font-weight:800; line-height:1.3;">لنصمّم معاً<br><span class="y">الحل المناسب لمؤسستكم</span></h2>
+    <div class="contact" style="margin-top:44px;">
+      <div><p class="k">للمؤسسات والشركات</p><p class="v"><span class="ltr">business@weslat.net</span></p></div>
+      <div><p class="k">الهاتف</p><p class="v"><span class="ltr">0127695968</span></p></div>
+      <div><p class="k">الموقع</p><p class="v"><span class="ltr">Weslat.Net</span></p></div>
+    </div>
   </div>
-  <div class="wrap" style="top:640px;">
-    <p style="font-size:44px; font-weight:700; line-height:1.5;"><span class="ltr">business@weslat.net</span></p>
-    <p style="font-size:44px; font-weight:700; line-height:1.5; margin-top:24px;"><span class="ltr">0127695968</span></p>
-    <p style="font-size:44px; font-weight:700; line-height:1.5; margin-top:24px;"><span class="ltr">Weslat.Net</span></p>
-  </div>
-  <img src="../assets/brand/weslat-logo-white.svg" alt="وصلت Weslat" style="position:absolute; bottom:90px; right:80px; width:300px;">
-  <span class="ltr" style="position:absolute; bottom:100px; left:80px; font-size:24px; font-weight:700; color:var(--on-blue-muted);">12 / 12</span>
 </section>
 
 <!-- ================= 1200 × 627 cover (exported as PNG only) ================= -->
