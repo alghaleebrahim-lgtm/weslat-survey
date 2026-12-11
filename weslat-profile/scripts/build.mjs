@@ -187,8 +187,32 @@ try {
     const liDir = path.join(previewDir, 'linkedin');
     fs.mkdirSync(liDir, { recursive: true });
     for (const f of fs.readdirSync(liDir)) if (/^slide-\d+\.png$/.test(f)) fs.rmSync(path.join(liDir, f));
+    // 8a. Bake photo backgrounds (photo + lighting layers) into compact JPEGs, text hidden.
+    const bakeDir = path.join(root, '.build');
+    fs.mkdirSync(bakeDir, { recursive: true });
+    const bp = await browser.newPage({ viewport: { width: 1200, height: 1350 }, deviceScaleFactor: 1.5 });
+    await bp.goto(pathToFileURL(liSrc).href, { waitUntil: 'networkidle' });
+    const bakes = await bp.$$eval('[data-bake]', (xs) => xs.map((x) => x.dataset.bake));
+    for (const name of bakes) {
+      const box = await bp.evaluate((name) => {
+        const layers = document.querySelector(`[data-bake="${name}"]`);
+        const slide = layers.closest('section');
+        document.querySelectorAll('section').forEach((s) => (s.style.display = s === slide ? '' : 'none'));
+        [...slide.children].forEach((c) => (c.style.visibility = c === layers ? '' : 'hidden'));
+        const r = slide.getBoundingClientRect();
+        return { x: r.left, y: r.top, width: 1080, height: 1350.72 };
+      }, name);
+      await bp.screenshot({ path: path.join(bakeDir, `linkedin-${name}.jpg`), type: 'jpeg', quality: 84, clip: box });
+    }
+    await bp.close();
+
     const lp = await browser.newPage({ viewport: { width: 1200, height: 1350 }, deviceScaleFactor: 1 });
     await lp.goto(pathToFileURL(liSrc).href, { waitUntil: 'networkidle' });
+    await lp.evaluate((files) => {
+      for (const [name, url] of files) document.querySelector(`[data-bake="${name}"]`).innerHTML = `<img class="bg-photo" src="${url}" alt="">`;
+    }, bakes.map((n) => [n, pathToFileURL(path.join(bakeDir, `linkedin-${n}.jpg`)).href]));
+    await lp.waitForLoadState('networkidle');
+    await lp.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
     await lp.evaluate(() => document.fonts.ready);
     await lp.pdf({ path: liPdf, printBackground: true, preferCSSPageSize: true });
     const n = await lp.$$eval('section.slide', (xs) => xs.length);
